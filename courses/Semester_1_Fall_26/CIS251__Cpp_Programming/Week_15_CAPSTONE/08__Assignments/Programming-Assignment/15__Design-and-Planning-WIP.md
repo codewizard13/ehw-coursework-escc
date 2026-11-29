@@ -7,8 +7,6 @@
 
 ***
 
-> NOTE: The file documents my original thoughts on how to structure this program. Changes are documented in the **[Incremental Development Log](./03__incremental-development-log.md)**
-
 ## 🎯 Purpose and Rationale
 
 I chose an Election Simulator for the Week 15 capstone preparation. It lets me use most of what I learned this semester in one small program:

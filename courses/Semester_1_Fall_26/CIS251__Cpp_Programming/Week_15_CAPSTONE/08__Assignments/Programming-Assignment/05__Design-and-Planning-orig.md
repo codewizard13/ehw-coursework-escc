@@ -4,10 +4,11 @@
 - **Assignment:** Week 15 — Capstone Preparation: Architecture, Integration, Documentation, and Demonstration
 - **Author:** Eric L. Hepperle
 - **Program:** Simple Election Simulator
+- **Last Updated:** 2026-11-28
 
 ***
 
-> NOTE: The file documents my original thoughts on how to structure this program. Changes are documented in the **[Incremental Development Log](./03__incremental-development-log.md)**
+> **NOTE:** This file reflects the current state of the design plan. Here is a link to the **[original plan](./05__Design-and-Planning-orig.md**
 
 ## 🎯 Purpose and Rationale
 
