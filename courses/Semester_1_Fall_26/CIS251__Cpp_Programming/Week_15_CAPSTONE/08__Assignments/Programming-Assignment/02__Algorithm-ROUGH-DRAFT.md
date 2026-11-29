@@ -74,7 +74,7 @@ Cheatcode:
 
 ### 🏁 Finish
 
-18. Display the end-program message and end the program.
+Display the end-program message and end the program.
 
 
 
