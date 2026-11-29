@@ -8,3 +8,4 @@
 > --- --- ---
 
 - [Prompting Guide (PDF)](../Week_13.5/00__Docs/ebook-AI_CIS-Student-Guide-to-Prompt-Engineering_Warren.pdf)
+- [AI Studio Capstone Guide | Object-Oriented Blueprint & C++ Problem Solver (PDF)](./CIS_251_AI_Studio_Capstone_Guide.pdf)
