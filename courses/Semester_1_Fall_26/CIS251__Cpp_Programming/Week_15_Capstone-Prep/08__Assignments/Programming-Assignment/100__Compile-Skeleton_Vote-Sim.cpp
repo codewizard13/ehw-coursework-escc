@@ -35,6 +35,7 @@
 using namespace std;
 
 //TODO: User class
+class User {};
 
 //TODO: Global Vars
 
@@ -43,11 +44,15 @@ using namespace std;
 //TODO: Function Prototypes (optional)
 void displayWelcome();
 void displayMenu();
+bool castVote(string party);
+bool recordVote(User user);
 void displayClose();
 
 int main() {
 
   displayWelcome();
+
+  // Ask user for name
 
   displayMenu();
 
@@ -63,6 +68,16 @@ void displayWelcome() {
 void displayMenu() {
   cout << "\n******** MENU **********************\n";
   cout << "MENU GOES HERE\n";
+}
+
+// Stores the vote in the User object
+bool castVote(string party) {
+  return true;
+}
+
+// Persist User object to disk / file
+bool recordVote(User user) {
+  return true;
 }
 
 void displayClose() {

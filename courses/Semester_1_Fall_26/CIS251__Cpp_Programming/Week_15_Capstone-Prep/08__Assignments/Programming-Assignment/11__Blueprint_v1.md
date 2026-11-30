@@ -1,4 +1,4 @@
-# 🗺️ Algorithmic Blueprint: Simple Election Simulator
+# 🗺️ Algorithmic Blueprint: Simple Election Simulator (v1)
 
 - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
 - **Assignment:** Week 15 — Capstone Preparation: Architecture, Integration, Documentation, and Demonstration
