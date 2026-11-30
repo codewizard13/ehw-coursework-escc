@@ -52,5 +52,8 @@ After examining the blueprint Perplexity helped me make based on the algorithm I
 
 Then I added to the skeleton `bool castVote()`, and `bool recordvote()` -- by returning bool we can use a conditional based on whether it returns true (is successssful?).
 
-Then I implemented an if conditional  
+### 5. ...
+
+Then I decided to do a 180 and reverse course and instead of typing and testing everything purely stricly incrementally, I decided to rewrite the skeleton as full as possible based on my handwritten code. Then I will have AI analyze it for completeness if needed, but maybe I won't need AI TO do that. We'll see.
+
 
