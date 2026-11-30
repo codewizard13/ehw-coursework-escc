@@ -8,10 +8,7 @@
 ---
 
 ### Problem statement
-A small election office needs a console program that lets each registered
-voter vote once for one of two candidates, keeps the vote counts private
-until the election ends, and then reports the winner. Doing this by hand
-makes duplicate votes and counting errors easy to miss.
+A small election office needs a console program that lets each registered voter vote once for one of two candidates, keeps the vote counts private until the election ends, and then reports the winner. Doing this by hand makes duplicate votes and counting errors easy to miss.
 
 ### Rules (R) with examples
 - **R1**:  One vote per person. Names match case-insensitively.
