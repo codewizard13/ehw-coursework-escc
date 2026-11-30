@@ -41,9 +41,23 @@ using namespace std;
 //TODO: Constants
 
 //TODO: Function Prototypes (optional)
+void displayWelcome();
+void displayClose();
 
 int main() {
 
+  displayWelcome();
 
+
+  displayClose();
   return 0;
+}
+
+void displayWelcome() {
+  cout << "\n******** START PROGRAM *************\n";
+  cout << "Welcome!\n";
+}
+
+void displayClose() {
+  cout << "\n******** END PROGRAM ***************\n";
 }
