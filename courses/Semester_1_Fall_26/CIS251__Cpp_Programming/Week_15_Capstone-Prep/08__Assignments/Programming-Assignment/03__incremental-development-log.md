@@ -42,3 +42,11 @@ I created the compile skeleton `.cpp` file. It contains:
 I added `void displayWelcome()` and `void displayClose()`. `main()` calls them in order, and the program prints start and end banners.
 
 **Design decision:** All functions get a prototype before `main()`, and the function bodies go after `main()`.
+
+
+### 4. Blah ...
+
+At this stage we'll assume the name is valid and the user didn't vote already. I'm want to just display the vote menu next. Yes - it displays a simple message.
+
+
+

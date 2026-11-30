@@ -42,12 +42,14 @@ using namespace std;
 
 //TODO: Function Prototypes (optional)
 void displayWelcome();
+void displayMenu();
 void displayClose();
 
 int main() {
 
   displayWelcome();
 
+  displayMenu();
 
   displayClose();
   return 0;
@@ -56,6 +58,11 @@ int main() {
 void displayWelcome() {
   cout << "\n******** START PROGRAM *************\n";
   cout << "Welcome!\n";
+}
+
+void displayMenu() {
+  cout << "\n******** MENU **********************\n";
+  cout << "MENU GOES HERE\n";
 }
 
 void displayClose() {
