@@ -1,9 +1,10 @@
-# 📋 Initial Design and Planning
+# 📋 Design and Planning (WIP)
 
 - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
 - **Assignment:** Week 15 — Capstone Preparation: Architecture, Integration, Documentation, and Demonstration
 - **Author:** Eric L. Hepperle
 - **Program:** Simple Election Simulator
+- **Updated:** 2026-11-29, 6:25 PM CST
 
 ***
 
