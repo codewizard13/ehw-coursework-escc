@@ -1,5 +1,5 @@
 /**
- * @brief Distance Class — Week 15 C++ programming assignment:
+ * @brief Election Simulator — Week 15 C++ programming assignment:
  *        Capstone Preparation: Architecture, Integration, Documentation,
  *          and Demonstration.
  *

@@ -15,15 +15,30 @@ Click here to read the [full original design approach](./05__Design-and-Planning
 
 ## 🏗️ Incremental Implementation
 
-[note to Perplexity: in markdown documents, all XML style tags should be encapsulated in backticks]
+### 1. Planning and Design Documents
 
-1. I first sketched a rough pseudodoce algorithm with pencil and paper. That algorithm included notes about requirements like I determined what functions, constants, decision trees, error messages, classes, etc I would need. Once I was sure my logic was mostly sound, I typed/transcribed my handwritten notes to my **[algorithm (rough draft)](./02__Algorithm-ROUGH-DRAFT.md)** file. Then I fed my algorithm to Perplexity who was able to tighten and structure / categorize / organize my algorithm into this **[algorithmic blueprint](./10__Algorithmic-Blueprint.md)** file. I instructed AI to ask me questions about anything that seemed unclear, which it did ... a whole bunch of extra questions, which I addressed.
+I started with pencil and paper. I sketched a rough pseudocode algorithm and listed the functions, constants, decision trees, error messages, and classes I would need. Once the logic looked mostly sound, I typed my notes into the **[algorithm (rough draft)](./02__Algorithm-ROUGH-DRAFT.md)**.
 
-    tHEN I used that blueprint as the basis for a new design and planning work-in-progress document. This should always represent the current state of the design and will be used to build the README file eventually, whereas (and this is important) the **[Design and Planning (original)](./05__Design-and-Planning-orig.md)** is should remain unchanged to document my original thoughts. This current file you are reading — the **[incremental development log](./03__incremental-development-log.md)** tracks the major changes between different phases and changes.
+I then gave that draft to Perplexity and asked it to tighten, structure, and organize it into the **[algorithmic blueprint](./10__Algorithmic-Blueprint.md)**. I told it to ask me about anything unclear. It asked many questions, and I answered them (e.g., clarified that REGISTERED_VOTERS_TTL should initialize at 4).
 
+I used the blueprint as the basis for a new design and planning document. The two design files have different jobs:
 
-2. Created compile skeleton .cpp file stub with file comment all the includes [list what's included here or in bullets] a bunch of pre-main() todo placeholder comments, and the empty int main() return 0.
+- **[Design and Planning (original)](./05__Design-and-Planning-orig.md):** This stays unchanged. It documents my original thinking.
+- **[Current design and planning document](./15__Design-and-Planning-WIP.md):** This always reflects the current design and will become the basis for the README.
+- **[Incremental development log](./03__incremental-development-log.md):** This file tracks the major changes between phases and my though process.
 
-3. Added void displayWelcome(), displayClose() functions (code design decision: all functions will use pre-main prototypes and the actual function body will be after the main())
+### 2. Compile Skeleton
 
----
+I created the compile skeleton `.cpp` file. It contains:
+
+- A file header comment
+- These includes: `<iostream>`, `<string>`, `<ctime>`, `<iomanip>`, `<fstream>`, `<vector>`, `<algorithm>`
+- `using namespace std;`
+- Pre-`main()` TODO placeholders for the `User` class, global variables, constants, and function prototypes
+- An empty `int main()` that returns 0
+
+### 3. Welcome and Close Functions
+
+I added `void displayWelcome()` and `void displayClose()`. `main()` calls them in order, and the program prints start and end banners.
+
+**Design decision:** All functions get a prototype before `main()`, and the function bodies go after `main()`.
