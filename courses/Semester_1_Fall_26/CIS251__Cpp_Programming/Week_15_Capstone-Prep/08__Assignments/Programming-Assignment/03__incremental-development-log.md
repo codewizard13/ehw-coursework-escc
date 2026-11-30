@@ -5,7 +5,7 @@
 - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
 - **Assignment:** Week 15 — Capstone Preparation: Architecture, Integration, Documentation, and Demonstration
 - **Author:** Eric L. Hepperle
-- **Program:** Simple Election Simulator
+- **Program:** Simple Election Simulator, v1.01
 
 ## 📋 Initial Design and Planning
 
@@ -29,7 +29,7 @@ I used the blueprint as the basis for a new design and planning document. The tw
 
 ### 2. Compile Skeleton
 
-I created the compile skeleton `.cpp` file. It contains:
+I began creating the compile skeleton `.cpp` file incrementally. It contains:
 
 - A file header comment
 - These includes: `<iostream>`, `<string>`, `<ctime>`, `<iomanip>`, `<fstream>`, `<vector>`, `<algorithm>`
@@ -48,5 +48,9 @@ I added `void displayWelcome()` and `void displayClose()`. `main()` calls them i
 
 At this stage we'll assume the name is valid and the user didn't vote already. I'm want to just display the vote menu next. Yes - it displays a simple message.
 
+After examining the blueprint Perplexity helped me make based on the algorithm I created manually, I asked copilot to explain something that was unclear to me: clarify the difference between the castVote() and recordVote(). Copilot explained that castVote stores the vote value in the object property, whereas record vote writes to file.
 
+Then I added to the skeleton `bool castVote()`, and `bool recordvote()` -- by returning bool we can use a conditional based on whether it returns true (is successssful?).
+
+Then I implemented an if conditional  
 
