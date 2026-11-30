@@ -58,4 +58,8 @@ Then I decided to do a 180 and reverse course and instead of typing and testing 
 
 After adding that stuff ...  the next thing I did was look up how to use <ctime> to log date and time in my votesRecord.txt file (I changed the name to be more semantically accurate). I found this Kenny Yip Coding video that was very helpful: https://www.youtube.com/watch?v=LhJyQZVDQpQ.
 
+#GOTCHA: `User.castVote()` gives compile error "expected unqualified-id before '.' token. 
 
+![alt text](image.png)
+
+Gemini said the error is because User is a class name not an object instance

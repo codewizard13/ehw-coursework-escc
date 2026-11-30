@@ -42,11 +42,12 @@ private:
   string fullName = "";
   string party = "";
   bool alreadyVoted = false; // assume they haven't voted yet
-  ctime voteEpoch;
+  long voteEpoch;
   string dateVotedStr;
   string timeVotedStr;
 
-  User(string name)
+public:
+  User(string name = "")
   {
     fullName = name;
   }
@@ -66,9 +67,9 @@ private:
   }
 
   // Persist User object to disk / file
-  bool recordVote(User user)
+  bool recordVote(string filename)
   {
-    //TODO: Add vote file writing code
+    // TODO: Add vote file writing code
     cout << "Vote recorded!\n";
     return true;
   }
@@ -82,13 +83,16 @@ const int VOTER_BASE_TTL = 4;
 
 // Function Prototypes (optional)
 void displayWelcome();
+
 bool isValidName(string name);
 
-bool hasVoted(vector<User> &users, string name);
+bool hasVoted(const vector<User> &users, string name);
 
 void displayMenu();
 
-bool recordVote(User user);
+int getTotalVotes(string filename);
+
+bool declareWinner();
 
 void displayClose();
 
@@ -97,11 +101,12 @@ int main()
 
   // Declare variables
   string fullName;
+  User currentUser;
 
   // MAYBE: Should rename to recordedVotes for clarity?
   //    I called it users, but lexically it makes more sense to load each line from the input file `votes_recorded.txt` into a vector/array/list called votesRecorded, right?? But, then again, design-wise, I think it makes sense to keep it a vector of Users. The naming is bothing me as imprecise.
   vector<User> users;
-  string voteChoice;
+  char voteChoice; // A or B
 
   displayWelcome();
 
@@ -139,15 +144,19 @@ int main()
   }
 
   // If we've made it this far, cast and record the vote
-  User.castVote();
-  User.recordVote(votesRecordFilename);
+  currentUser.castVote(voteChoice);
+  currentUser.recordVote(votesRecordFilename);
 
+  // Count lines in the voterRecords text file:
   // If total number of voters matches voter base count,
   //  then declare winner.
-  if ()
+  if (getTotalVotes(votesRecordFilename) == VOTER_BASE_TTL)
+  {
+    declareWinner();
+  }
 
-    // Thank the user for voting and end the program.
-    displayClose();
+  // Thank the user for voting and end the program.
+  displayClose();
   return 0;
 }
 
@@ -180,6 +189,26 @@ void displayMenu()
 {
   cout << "\n******** MENU **********************\n";
   cout << "MENU GOES HERE\n";
+}
+
+int getTotalVotes(string filename)
+{
+  // TODO: Get total votes by reading parsing file, or reading vector collection of Users
+  cout << "Getting total votes code goes here ...\n";
+  return true;
+}
+
+bool declareWinner()
+{
+
+  // TODO: Analyze slurped file:
+  //   Count number of dwarves votes
+  //   Count number of elves votes
+  //  If elves votes < dwarves votes, then declare the elves and their candidate the winner
+  //  If dwarves votes > elves votes, then elves win
+  //  If tie, then the party of the second-to-last voter wins
+
+  return true;
 }
 
 void displayClose()
