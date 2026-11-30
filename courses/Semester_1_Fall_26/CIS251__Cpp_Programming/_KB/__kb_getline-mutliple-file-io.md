@@ -1,3 +1,7 @@
+
+## Example:
+
+```cpp
 /* ************************************************************
     Course: ESCC, CIS-251 - C++ Programming
     Week 10: Operator Overloading, Enumerations, & Interface Design
@@ -102,3 +106,4 @@ int main()
 
     return 0;
 }
+```
