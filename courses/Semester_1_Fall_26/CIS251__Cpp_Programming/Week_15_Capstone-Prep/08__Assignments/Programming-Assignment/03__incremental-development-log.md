@@ -62,4 +62,5 @@ After adding that stuff ...  the next thing I did was look up how to use <ctime>
 
 ![alt text](image.png)
 
-Gemini said the error is because User is a class name not an object instance
+#SOLVED: Gemini said the error is because User is a class name not an object instance. Created a current user instance later on that solved it.
+
