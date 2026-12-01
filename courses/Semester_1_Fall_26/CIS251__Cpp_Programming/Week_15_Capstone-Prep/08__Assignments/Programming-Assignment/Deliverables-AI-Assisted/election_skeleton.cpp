@@ -157,6 +157,8 @@ int main()
   return 0;
 }
 
+/* ----------- FUNCTIONS -----------  */
+
 void displayWelcome()
 {
   cout << "\n******** START PROGRAM *************\n";
