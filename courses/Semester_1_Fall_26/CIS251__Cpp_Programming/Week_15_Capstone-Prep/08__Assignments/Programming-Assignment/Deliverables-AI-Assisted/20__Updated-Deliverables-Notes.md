@@ -57,3 +57,96 @@ Skip the "map" idea. C++ has no map algorithm. `std::transform` is the closest, 
 - **Doc 07:** I filled in decisions only where you stated them (S1–S4, S7, S11, S13–S15). Rows marked "Applied" need one sentence from you saying accept or reject. The Capstone Guide says AI shouldn't write your decision history.
 - **Minimum name length:** I kept 2 characters per name part, from Blueprint v1's rule. Change R2 and T03 if you want 1.
 - **`castVote` stamping:** it still doesn't set `alreadyVoted`, the epoch, or the date and time. A TODO marks it, and it's step 3 in the build order.
+
+---
+
+# NEW_UPDATE:
+
+You're right about T07. I rebuilt the test table, and the test plan with it. The updated skeleton passes 10 of the 29 tests as-is, and the other 19 fail because they test features that are still stubs. I ran the passing scenarios against the compiled skeleton on 2026-11-30 with scripted input.
+
+## 🧠 Why the Old T07 Didn't Work
+
+It listed six choices (`a`, `B`, `C`, empty, `AB`, ` A`) in one row. That can't run for two reasons:
+
+- One run reads exactly one choice, so one row can't feed six.
+- The skeleton has no retry loop yet. It exits after the first invalid choice and never reaches the rest.
+
+Each choice is now its own test, T03–T08.
+
+## ✅ What Passes Today (T01–T10)
+
+| Test | What it shows |
+|---|---|
+| T01 | Banners and a menu listing both parties |
+| T02 | Two `getline` strings joined into "Abe Vagoda" |
+| T03, T04 | Valid choices `a` and `B` are accepted |
+| T05 | `C` is rejected |
+| T06 | `AB` is rejected, not read as `A` |
+| T07, T08 | An empty choice and ` A` are rejected |
+| T09, T10 | The program exits cleanly when input ends early |
+
+For your five milestone tests, I recommend **T01, T02, T03, T05, and T06**. They cover the flow, the name join, a valid vote, and two different rejection paths.
+
+## ❌ What Fails Today (T11–T29)
+
+These fail because the code is a stub or not yet written. Each one has an increment in the Test Plan that should flip it to a pass.
+
+- **Name rules (T11–T15):** `isValidName` always returns `true`. In my run, an empty first name, `A`, a name with a space, and a name with `|` were all accepted.
+- **Files (T20–T25):** `recordVote` prints "Vote recorded!" but writes nothing, and no file is created. `hasVoted` always returns `false`.
+- **Retry and lockout (T17–T19):** the program exits at the first error.
+- **Winner (T26–T29):** `declareWinner` is a stub, and `sortUsersByEpoch` doesn't exist yet.
+
+## 🔧 Other Changes
+
+- Every test now has a **Description** column that says what it demonstrates.
+- The Test Plan has a "What Can Be Tested Today" section and an increment-to-test map. Your Class and Function Plan (doc 03) still lists the old test IDs in its build-order table. I didn't regenerate that document, so point it at the map in the Test Plan, or ask me to regenerate it.
+- I pre-filled the Actual column from my scripted run. The Capstone Guide wants your own observed results, so re-run each test on your machine and keep your own screenshot or terminal text.
+
+---
+
+
+# NEW_UPDATE:
+
+I cut the test set to 10 representative tests and added a Category column. I updated both `08_Test_Table.md` and `05_Test_Plan.md`. Five tests pass against the current skeleton and five fail until their code exists.
+
+## 🧪 The 10 Tests
+
+| ID | Category | What it demonstrates | Status |
+|---|---|---|---|
+| T01 | Normal | Full flow, menu, and the `fullName` join | ✅ Pass |
+| T02 | Normal | Lowercase `a` is accepted | ✅ Pass |
+| T03 | Invalid | Choice `C` is rejected | ✅ Pass |
+| T04 | Boundary | `AB` is not read as `A` | ✅ Pass |
+| T05 | Empty input | No input ends cleanly | ✅ Pass |
+| T06 | Invalid | `\|` in a name is rejected | ❌ Fail |
+| T07 | Boundary | 250 vs. 251 character full name | ❌ Fail |
+| T08 | Missing file | First vote with no file is saved as one line | ❌ Fail |
+| T09 | Repeated operation | Case-insensitive duplicate after a restart | ❌ Fail |
+| T10 | Normal | Tie goes to the second-to-last voter's party | ❌ Fail |
+
+The Category column uses the Tutor's categories: normal, boundary, invalid, empty data, missing file, and repeated operations. The doc also has a category coverage table.
+
+## 🔀 Merged and Moved
+
+- **T09** now combines the duplicate check and the restart test. Both use the same sequence: vote, close, and rerun.
+- **The cut tests** are in a "Backlog" list in doc 08, so they're ready to add later. Each one needs its own unique input sequence.
+- **The five passing tests** are now exactly T01–T05, which are your milestone evidence. That replaces the earlier "recommended five".
+
+## ⚠️ One Coverage Gap
+
+R7 (lockout after `MAX_TRIES`) has no test in the 10, because the retry loops don't exist yet. The Test Plan now says so, and the retry-loop tests are first in the backlog. R4 (hidden counts) is a display rule, so no test is needed.
+
+## 📝 Commit Message
+
+```text
+docs(tests): cut test set to 10 representative tests, add category column
+
+- Reduce 27 tests to 10: T01-T05 pass today, T06-T10 fail until built
+- Add a Category column (Normal, Invalid, Boundary, Empty input,
+  Missing file, Repeated operation) and a category coverage table
+- Merge duplicate-voter and restart tests into T09
+- Move cut tests to a backlog list in the test table
+- Test Plan: rewrite coverage map, increment map, and what runs today
+- Note that R7 has no test until retry loops exist
+- Milestone evidence is now T01-T05
+```
