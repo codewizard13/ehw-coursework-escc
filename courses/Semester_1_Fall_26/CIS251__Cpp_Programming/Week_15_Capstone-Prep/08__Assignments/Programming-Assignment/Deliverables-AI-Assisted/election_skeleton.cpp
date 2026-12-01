@@ -107,7 +107,7 @@ int main()
   fullName = firstName + " " + lastName;
   User currentUser(fullName); // only after the name is valid
 
-  cout << "Thank you " << firstName << ". Please wait while we check your status...\n\n";
+  cout << "Thank you " << fullName << ". Please wait while we check your status...\n\n";
 
   if (!loadUsers(votesRecordFilename, users))
   {
