@@ -5,14 +5,14 @@
 - **Assignment:** Week 15 — Capstone Preparation: Architecture, Integration, Documentation, and Demonstration
 - **Author:** Eric L. Hepperle
 - **Program:** Simple Election Simulator
-- **Updated:** 2026-11-30, 7:37 PM CST
+- **Updated:** 2026-11-30, 8:38 PM CST
 
 
 ***
 
 ## 📌 Document Purpose
 
-This document explains how the program will be tested: the method, the build command, which tests cover which rules, and in what order. The runnable test rows are in `08_Test_Table.md`. Expected results are predicted before running, and observed results are recorded afterward.
+This document explains how the program is tested: the method, the build command, which tests cover which rules, and which tests can run against the current skeleton. The runnable rows are in `08_Test_Table.md`. Expected results are predicted before running, and observed results are recorded afterward.
 
 
 ## 🎯 1. Goals
@@ -25,8 +25,8 @@ This document explains how the program will be tested: the method, the build com
 
 1. Predict the expected output by hand, before running.
 2. Use copies of sample files with fictional names only.
-3. Run the program and record the actual result.
-4. Mark pass or fail. After a fix, re-run the failed test and then all earlier tests.
+3. Run one scenario per test. One run reads one name and one choice.
+4. Record the actual result and mark pass or fail. After a fix, re-run the failed test, then all earlier tests.
 
 ## 🔨 3. Build Command
 
@@ -34,46 +34,53 @@ This document explains how the program will be tested: the method, the build com
 g++ -std=c++17 -Wall -Wextra -pedantic election_skeleton.cpp -o election
 ```
 
-Compile with warnings enabled. The skeleton produces only "unused parameter" warnings, which come from stub functions and disappear as the stubs are written.
+The skeleton produces only "unused parameter" warnings, which come from stub functions. They disappear as the stubs are written.
 
-## 📊 4. Coverage Map
+## ✅ 4. What Can Be Tested Today
+
+The current skeleton supports 10 tests: **T01–T10**. They cover the program flow, the name join, valid choices `a` and `B`, and four invalid-choice cases (`C`, `AB`, empty, ` A`). They also cover clean exits when input ends early. All 10 pass.
+
+The other 19 tests (T11–T29) fail on purpose, because the code they test is still a stub or not yet written. Nothing needs to be skipped, because each one has an increment that makes it pass.
+
+## 🔨 5. Increment-to-Test Map
+
+| Step | Add | Tests that should flip to Pass |
+|---|---|---|
+| 1 | Skeleton compiles (done) | T01–T10 already pass |
+| 2 | `isValidName` rules and the `MAX_NAME_LEN` check | T11–T15 |
+| 3 | `castVote` stamps `alreadyVoted`, epoch, date, time | none new, T03–T04 still pass |
+| 4 | `splitString`, `joinStrings`, `recordVote` | T20, T24 |
+| 5 | `loadUsers`, `hasVoted` | T16, T25 |
+| 6 | `getTotalVotes` | T21, T22, T23 |
+| 7 | `sortUsersByEpoch`, `declareWinner`, results file | T26–T29 |
+| 8 | Retry loops with `MAX_TRIES` | T17, T18, T19 |
+
+## 📊 6. Coverage Map
 
 | Rule / area | Tests |
 |---|---|
-| R1 duplicates | T07, T16 |
-| R2 names | T01–T05 |
-| R3 choice | T06 |
-| R5 write failure | T14 |
-| R6 winner and tie | T15, T17–T19 |
-| R7 lockout | T08–T10 |
-| Missing file | T11 |
-| Counting | T12 |
-| Malformed file | T13 |
-| Persistence | T16 |
+| Program flow, banners, menu | T01 |
+| R1 duplicates | T16, T25 |
+| R2 names | T02, T11–T15 |
+| R3 choice | T03–T08 |
+| R5 saving | T20, T24 |
+| R6 winner and tie | T26–T29 |
+| R7 lockout | T17–T19 |
+| Missing or malformed file, counting | T21, T22, T23 |
+| Input ends early | T09, T10 |
 
-## 🧱 5. Test Categories
+## 🧱 7. Test Categories
 
-| Category | Examples |
+| Category | Tests |
 |---|---|
-| Normal | Valid names and choice |
-| Boundary | Full name of exactly 250 and 251 characters, valid on try 4, name part of 1 and 2 characters |
-| Invalid | Empty first name, space or `\|` in a part, "AB", "C", empty choice |
-| Empty data | No votes yet |
-| Missing file | No `votes_recorded.txt` |
-| Repeated operation | Same voter twice, several votes in a row |
+| Normal | T01–T04 |
+| Boundary | T12, T15, T18 |
+| Invalid input | T05–T08, T11, T13, T14 |
+| Empty or ended input | T09, T10 |
+| Missing or malformed file | T21, T23 |
+| Repeated operation | T16, T25 |
 
-## 🚪 6. Stages
-
-| Stage | What can be tested |
-|---|---|
-| Now (skeleton) | Compiles, flow runs with stubs, bad choice rejected |
-| After name rules | T01–T05 |
-| After choice and `castVote` | T06 |
-| After file code | T07, T11–T14, T16 |
-| After winner code | T15, T17–T19 |
-| After retry loops | T08–T10 |
-
-## 🔍 7. Required Extras
+## 🔍 8. Required Extras
 
 - One hand trace. A starter is in `02_Pseudocode.md`.
 - AI-suggested tests must be judged by you, and their results must be observed by you.
