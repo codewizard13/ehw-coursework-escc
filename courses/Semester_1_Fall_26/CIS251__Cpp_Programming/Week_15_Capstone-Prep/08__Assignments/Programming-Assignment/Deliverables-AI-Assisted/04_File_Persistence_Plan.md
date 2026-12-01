@@ -5,10 +5,14 @@
 - **Assignment:** Week 15 — Capstone Preparation: Architecture, Integration, Documentation, and Demonstration
 - **Author:** Eric L. Hepperle
 - **Program:** Simple Election Simulator
-- **Updated:** 2026-11-29, 6:25 PM CST
+- **Updated:** 2026-11-30, 7:37 PM CST
 
 
 ***
+
+## 📌 Document Purpose
+
+This document describes how votes are saved to and loaded from disk: file names, the record layout, how lines are split and joined, and what happens when a file is missing, damaged, or unwritable. It supports requirements R1, R5, and R6.
 
 
 ## 📁 1. Files
@@ -16,16 +20,14 @@
 | File | Purpose | Created by |
 |---|---|---|
 | `votes_recorded.txt` | One line per saved vote. Source of truth for duplicates and counts. | `recordVote` (append) |
-| `election_results.txt` 🔧 | Final counts and winner. | `declareWinner` |
+| `election_results.txt` | Final counts and winner. | `declareWinner` |
 
-The results file name is a proposal. The skeleton does not name it yet.
+## 🧾 2. Record Format
 
-## 🧾 2. Record Format 🔧
-
-One record per line. Fields are joined by `" | "`. This layout is inferred, because `recordVote` is still a TODO.
+One record per line. Fields are joined by a single `|` with no spaces.
 
 ```text
-2026-11-29 | 18:25:00 | 1796000700 | Abe Vagoda | Elves
+2026-11-30|19:37:00|1796000220|Abe Vagoda|Elves
 ```
 
 | # | Field | Maps to | Notes |
@@ -33,46 +35,84 @@ One record per line. Fields are joined by `" | "`. This layout is inferred, beca
 | 1 | Date | `dateVotedStr` | Display copy |
 | 2 | Time | `timeVotedStr` | Display copy |
 | 3 | Epoch | `voteEpoch` | Digits only. Authoritative time |
-| 4 | Name | `fullName` | Must not contain `\|` |
+| 4 | Full name | `fullName` | `firstName + " " + lastName`. No `\|` |
 | 5 | Party | `party` | `Elves` or `Dwarves` |
 
-The epoch value in the example is illustrative.
+The epoch in the example is illustrative. A single `|` is used because `getline` accepts only a one-character delimiter .
 
 ## 🔒 3. Delimiter Policy
 
-Names may not contain `|`, because it would split the line into too many fields. `isValidName` rejects it before the name ever reaches the file.
+Names may not contain `|`. `isValidName` rejects it before the name is saved, so a record always has exactly 5 fields.
 
-## 📖 4. Load Policy (`loadVoters`)
+## ✂️ 4. Splitting and Joining with `<sstream>`
+
+`istringstream` lets `getline` read a string as if it were a file, with a delimiter :
+
+```cpp
+vector<string> splitString(const string &text, char delimiter)
+{
+  vector<string> parts;
+  istringstream stream(text);
+  string part;
+  while (getline(stream, part, delimiter))
+  {
+    parts.push_back(part);
+  }
+  return parts;
+}
+
+string joinStrings(const vector<string> &parts, const string &delimiter)
+{
+  string result;
+  for (size_t i = 0; i < parts.size(); i++)
+  {
+    if (i > 0) result += delimiter;
+    result += parts[i];
+  }
+  return result;
+}
+```
+
+| Approach | Added code | Notes |
+|---|---|---|
+| Inline `getline` five times on one `istringstream` | None, no helper functions | Simplest. Repeats the same pattern for load only |
+| `splitString` and `joinStrings` helpers | About 20 lines, plus `<sstream>` | Reusable. `toRecord` joins and `loadUsers` splits, so save and load mirror each other. Recommended |
+| Manual `find` and `substr` loop | Longest and easiest to get wrong | No `<sstream>` needed |
+
+**Chosen: helper functions.** The extra cost is two short functions. The benefit is one place to change the delimiter. After splitting, `loadUsers` checks that there are exactly 5 parts, because a trailing empty field is not produced by `getline`.
+
+## 📖 5. Load Policy (`loadUsers`)
 
 1. Open `votes_recorded.txt`.
-2. If it does not exist, return an empty list. This is the first run.
-3. For each line, split into 5 fields and check: the epoch is all digits, and the party is `Elves` or `Dwarves`.
-4. If any line fails, reject the whole file. Show an error and accept no vote.
-5. Otherwise, build a `User` for each line and add it to the vector.
+2. If it does not exist, return `true` with an empty `users` list. This is the first run.
+3. For each line, split on `|` and check: 5 parts, epoch all digits, party is `Elves` or `Dwarves`.
+4. If any line fails, clear `users`, return `false`, and accept no vote.
+5. Otherwise add one `User` per line.
 
-## ✍️ 5. Save Policy (`recordVote`)
+## ✍️ 6. Save Policy (`recordVote`)
 
 - Open in append mode so earlier votes are never overwritten.
-- If the open or the write fails, return `false`. The caller shows an error and the vote does not count (R5).
-- Write exactly one line per vote, ending with a newline.
+- If the open or the write fails, return `false`. `main` shows an error and the vote does not count (R5).
+- Write exactly one line per vote.
 
-## 🔢 6. Count Policy (`getTotalVotes`)
+## 🔢 7. Count Policy (`getTotalVotes`)
 
 | Condition | Return |
 |---|---|
-| File missing | 0 |
+| File missing or empty | 0 |
 | File has N valid lines | N |
 | File unreadable or malformed | -1 |
 
-`main` must check for `-1` before comparing to `VOTER_BASE_TTL`.
+`main` checks for `-1` before comparing to `VOTER_BASE_TTL`.
 
-## 🏆 7. Results Policy (`declareWinner`)
+## 🏆 8. Results and Ordering (R6)
 
-- Count lines per party.
-- Apply the tie rule (⚠️ R6 undecided).
-- Write the results file. If it already exists, do not overwrite it, and tell the user.
+1. Count lines per party.
+2. If counts differ, the larger party wins.
+3. On a tie, sort `users` by epoch with `sortUsersByEpoch`, then take the party of the second-to-last voter. Use `stable_sort` so two votes with the same epoch keep their file order.
+4. Write `election_results.txt`. If it already exists, do not overwrite it.
 
-## 🧯 8. Failure Summary
+## 🧯 9. Failure Summary
 
 | Failure | Result | State change |
 |---|---|---|
@@ -81,10 +121,6 @@ Names may not contain `|`, because it would split the line into too many fields.
 | Write fails | Error, vote not counted | None |
 | Results file exists | Message, not overwritten | None |
 
-## 📌 9. Not Saved
+## 🔄 10. Persistence Check
 
-Tries counter, the ballot character, and percentages.
-
-## 🔄 10. Persistence Check (to run later)
-
-Vote, close the program, rerun, and enter the same name. The program must reject the duplicate. This proves the save and the reload both work.
+Vote, close the program, rerun, and enter the same name. The program must reject the duplicate. This proves both the save and the reload.
