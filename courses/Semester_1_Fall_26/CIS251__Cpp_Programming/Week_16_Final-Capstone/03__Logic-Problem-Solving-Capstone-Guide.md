@@ -45,6 +45,9 @@ To ensure your application requires real problem-solving and avoids overly simpl
         
     *   **Polymorphism & Virtual Functions:** Dynamic behavior overridden across derived classes to solve a specific architectural problem.
         
+> - - -
+> - **⚠️ #NOTE**: _Despite this saying at least two of these concepts are required, the **[capstone guide](./CIS_251_AI_Studio_Capstone_Guide.pdf)** states that **inheritance** and **polymorphism** "are optional" (p. 2)_
+> - - -
 
 ## Project Deliverables
 
