@@ -91,7 +91,22 @@ These notes are from the project checklist:
 - [ ] I can explain each major function/class and demonstrate how the program meets requirements.
 - [ ] README and demonstration evidence are included.
 
+
 ## 🏗️ Incremental Implementation
+
+### 1. Begin Filling in Skeleton
+
+My time was severely limited on the Week 15 assignment, so I used AI to help evaluate alternative strategies and worked within the time crunch. Because I designed the original program logic myself, it was easy to spot AI suggestion errors quickly. However, the longer the document an AI produces, the more time it takes to review for issues and inconsistencies. I missed a few things because I hadn't wrangled the assistants into limiting their response length. In my experience, 300-500 words works best.
+
+A challenge I foresee right off the bat is aligning my pseudocode blueprint with the compile skeleton. I want the blueprint to be well-structured and to match the skeleton, and that will take some time before I can start coding in earnest.
+
+
+
+
+---
+
+
+
 
 
 
