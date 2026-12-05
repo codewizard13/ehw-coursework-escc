@@ -45,6 +45,48 @@ To make sure warnings get caught from now on, I updated the CodeRunner extension
 - Should I use `clear()` or `reset()` anywhere in here?
 - Should I use class destructors? Why or why not?
 
+**Moving Forward**
+
+The next step will be to start with compile skeleton and make everything work incrementally, piece-by-piece. The one challenge I will have is to be mindful of errors I encounter that could fulfill the Logic Problem Solving Capstone Guide and Final project checklist requirements.
+
+From my reading, those requirements are basically:
+
+**Must NOT Include**
+
+- no logical flaws, edge-case crashes, or architecture I can't explain
+
+**Must Include:**
+
+- structured control flow: (eg, if/else, switch, loops)
+- robust input validation so **user errors** don't crash my app
+- custom functions using pass-by-reference and clean data structures (eg, vector, map, or custom structs)
+- solves a non-trivial problem
+- sound algorithmic logic
+- structured data flow
+- well-thought-out class hierarchies (where applicable)
+- effective use of C++ Essentials 2 concepts: encapsulation, inheritance, polymorphism, chosen deliberately for logical reasons
+- demonstrated ability to catch AI logic errors, handle edge cases, and refin code through active reasoning rather than blind copy-pasting
+  
+(At least 2 below, but confusing because caveat, AI Studio Capstone Guide says inheritance and polymorphism -- and thus virtual functions -- are optional):
+
+- classes & objects: clean encapsulation of data and member functions
+- inheritance: a logical base class with specialized derived classes
+- Polymorphism & virtual functions: dynamic behavior overridden across derived classes to solve a specific architectural problem.
+
+**Things I need to be on the look out for:**
+
+- standardizing and finalizing my pseudocode/logic blueprint files into a single final blueprint
+- summarizing and describing my app's architectural logic, class hierarchies, and design trade-offs
+- a specific moment where Kiro or AI Studio first draft introduces a logical bug, edge-case failure, or inefficient design
+- explain how i used my own reasoning to fix the prompt or correct the logic
+- what complex rules, data flows , or game mechanics did I model?
+- how did I break a large problem down into manageable classes, functions, and loops?
+- how did I guide the AI assistant?
+- what logical errors did I catch and fix myself
+- what did i learn about software problem solving?
+- 
+
+> DEecision: In my program, I am not using inheritance or polymorphism because it is not needed
 
 ## 🏗️ Incremental Implementation
 
