@@ -27,6 +27,9 @@
 - **Kiro** (https://kiro.dev/students/terms-2026/)
 - **NotebookLM** (https://notebook.google.com/)
 
+> - - -
+> - **⚠️ #NOTE**: _In response to my 11/28/26 email about kiro credits, instrucor said "You can use Google AI Studio (Gemini) in place of Kiro for the capstone. You do not need the Kiro student credits, and using Gemini will not affect your grade."_
+> - - - 
 
 ## 🧭 Your Role: The Architect, Not the Typist
 
