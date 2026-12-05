@@ -6,9 +6,14 @@
 
 > [🏚️ README](../../../README.md) | [📁 Courses](../../index.md) | [📚 Vocabulary](../../Vocabulary.md) | [🗓️ Assignments Schedule](../Assignments_Schedule.md) | [🔖 Bookmark](#bookmark)
 
+# CIS 251: C++ Logic & Problem-Solving Capstone Project Guide
 
-> ### CIS 251 - C++ Programming:
-> Fall 2026 · Dr. Rosalyn Warren
+> --- --- ---
+> - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
+> - **Assignment:** Week 16 — Capstone: The Object-Oriented Logic & Architecture Challenge
+> - **Author:** Eric L. Hepperle
+> - **Program:** FINAL-CAPSTONE: Simple Election Simulator
+> --- --- ---
 
 **Project Title:** The Object-Oriented Logic & Architecture Challenge
 
