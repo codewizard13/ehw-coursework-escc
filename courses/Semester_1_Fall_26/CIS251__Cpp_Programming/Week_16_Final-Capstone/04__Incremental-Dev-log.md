@@ -93,8 +93,9 @@ From my reading, the requirements are basically:
   - What did I learn about software problem solving?
 
 
-### ✅ Final Code Checklist
+### ✅ Final App Assmt Checklist
 
+[CLARIFICATION: The below relates to all the deliverables for the final CPP program assignment. However, there are additional deliverables (e.g, NotebookLM explainer video, other video explanation, a written 1-pg synopsis) that are not addressed in this document, per se.?maybe?]
 
 These notes are from the project checklist:
 
