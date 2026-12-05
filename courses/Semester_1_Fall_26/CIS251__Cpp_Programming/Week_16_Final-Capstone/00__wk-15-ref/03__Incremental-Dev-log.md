@@ -84,9 +84,22 @@ From my reading, those requirements are basically:
 - how did I guide the AI assistant?
 - what logical errors did I catch and fix myself
 - what did i learn about software problem solving?
-- 
+  
+**Other Notes about the final code:**
 
-> DEecision: In my program, I am not using inheritance or polymorphism because it is not needed
+[these are from the project checklist]
+
+
+- Project compiles and runs from clean source.
+- All required C++ features are present for a reason, not merely added to satisfy a checklist.
+- Input validation and failure paths have been tested.
+- File data can be created/read/updated as required.
+- At least 10 documented test cases include expected and observed outcomes.
+- No API keys, passwords, tokens, or private data are submitted.
+- AI Studio prompts and verification notes are included.
+- You can explain each major function/class and demonstrate how the program meets requirements.
+- README and demonstration evidence are included.
+DEecision: In my program, I am not using inheritance or polymorphism because it is not needed
 
 ## 🏗️ Incremental Implementation
 
