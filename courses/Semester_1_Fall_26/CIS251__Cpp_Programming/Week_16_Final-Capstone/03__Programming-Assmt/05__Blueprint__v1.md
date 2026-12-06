@@ -27,25 +27,27 @@ student should add that context in their own words.
 
 ## ⚖️ Rules and Decisions
 
-| Rule | Valid example | Invalid example / outcome |
-|---|---|---|
-| Enter first and last names separately; each part is at least 2 and no more than 250 characters, with no spaces or `|`. | `Jane`, `Doe` | `J`, `Mary Jane`, or a part longer than 250 characters |
-| A full name may vote only once; duplicate matching is case-insensitive. | First record for `Jane Doe` | `jANE dOE` after `Jane Doe` has voted |
-| `A` or `a` selects Elves; `B` or `b` selects Dwarves. | `a` | `C` or more than one character |
-| A vote is counted only if recording it succeeds. | Successful `recordVote()` | Failed write: stop with an error; do not count the vote |
-| The winner check occurs when the valid vote count equals `VOTER_BASE_TOTAL` (`4`). | Count reaches 4 | Count below 4: no winner check |
-| A missing vote file represents an empty first run; malformed or unreadable records are errors. | Missing file loads no existing voters | Damaged record: report an error rather than accepting it |
+| ID | Rule | Valid example | Invalid example / outcome |
+|---|---|---|---|
+| R1 | Enter first and last names separately; each part is at least 2 and no more than 250 characters, with no spaces or `\|`. | `Jane`, `Doe` | `J`, `Mary Jane`, or a part longer than 250 characters |
+| R2 | A full name may vote only once; duplicate matching is case-insensitive. | First record for `Jane Doe` | `jANE dOE` after `Jane Doe` has voted |
+| R3 | `A` or `a` selects Elves; `B` or `b` selects Dwarves. | `a` | `C` or more than one character |
+| R4 | A vote is counted only if recording it succeeds. | Successful `recordVote()` | Failed write: stop with an error; do not count the vote |
+| R5 | The winner check occurs when the valid vote count equals `VOTER_BASE_TOTAL` (`4`). | Count reaches 4 | Count below 4: no winner check |
+| R6 | A missing vote file represents an empty first run; malformed or unreadable records are errors. | Missing file loads no existing voters | Damaged record: report an error rather than accepting it |
+| R7 | If the vote count is tied, the party of the second-to-last voter by epoch wins (it is mathematically unlikely that any vote will have the same epoch unless a bot was the one submitting votes, so should we address this??). | A 2–2 tie where the second-to-last voter chose Elves: Elves win. | Declaring the other party the winner would violate this rule. |
 
-**Tie rule:** if the vote count is tied, the party of the second-to-last voter
-by epoch wins. For example, if that voter's party is Elves, Elves win the tie.
-If epochs are equal, later input order is treated as later. The winner
-implementation is still a stub.
+The winner implementation is still a stub.
 
 ## 🧱 Data Dictionary and Design Choice
 
+A **data dictionary** is a quick reference that explains the data a program
+uses. Each row identifies a value's **type**, **valid range or values**,
+**purpose**, and whether it is **persistent** (saved beyond the current run).
+
 | Name | Type | Valid range / values | Purpose | Persistent? |
 |---|---|---|---|---|
-| `firstName`, `lastName` | `string` | Each part: 2–250 characters, no spaces or `|` | Collect and validate name parts | No |
+| `firstName`, `lastName` | `string` | Each part: 2–250 characters, no spaces or `\|` | Collect and validate name parts | No |
 | `fullName` | `string` | Valid first and last parts joined by one space | Duplicate check and voter identity | Yes, in a vote record |
 | `party` | `string` | `"Elves"` or `"Dwarves"` after a valid choice | Stores the voter's selection | Yes, in a vote record |
 | `voteEpoch` | `long` | `0` before a vote; timestamp after implementation | Supplies time-order information | Yes, in a vote record |
@@ -55,7 +57,7 @@ implementation is still a stub.
 | `VOTER_BASE_TOTAL` | `const int` | `4` | Winner-check threshold | No |
 
 The documented design uses one pipe-delimited record per vote:
-`date|time|epoch|name|party`. This keeps voter and party data together in
+`ID|date|time|epoch|name|party`. This keeps voter and party data together in
 `votes_recorded.txt`; an alternative is separate voter and party files, which
 would require keeping records consistent across files. The single-file choice
 still requires a policy for malformed lines, duplicate IDs/names, and `|`
