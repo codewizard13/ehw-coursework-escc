@@ -121,7 +121,7 @@ A challenge I foresee right off the bat is aligning my pseudocode blueprint with
 ```sh
 #PROMPT:
 
-#attachment:04__Incremental-Dev-log.md #attachment:07__Blueprint #attachment:10__Algorithmic-Blueprint.md #attachment:election_skeleton.cpp
+#attachment:04__Incremental-Dev-log.md #attachment:02__Blueprint/10__Algorithmic-Blueprint.md #attachment:03__Programming-Assmt/100__Election-Sim.cpp
 
 I am a beginning C++ student. My program uses only concepts through classes,
 vectors, file I/O, and exceptions. Do not introduce libraries or techniques
@@ -254,6 +254,16 @@ This preserves the skeleton's structure and does not introduce separate files, r
 - Removed active-document assumptions about separate party/already-voted/result
   files, retry loops, and the cheat code.
 - Preserved `00__wk-15-ref/` without changes.
+
+6:21 am
+
+- Merged the rough draft and Blueprint v1 into
+  `02__Blueprint/10__Algorithmic-Blueprint.md`.
+- Restored emoji headings for a more readable final blueprint.
+- Made the Algorithmic Blueprint the only blueprint file in
+  `02__Blueprint/`.
+- Updated the report to identify the merged file as the final blueprint source
+  of truth and `100__Election-Sim.cpp` as the project source of truth.
 
 ---
 

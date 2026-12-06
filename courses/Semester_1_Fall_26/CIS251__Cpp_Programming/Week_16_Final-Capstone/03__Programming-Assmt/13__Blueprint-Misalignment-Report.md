@@ -72,12 +72,15 @@ and use epoch plus input order if epochs are equal.
     `VOTER_BASE_TTL`.
 14. Display the closing message.
 
-## Files Updated
+## Final Blueprint Consolidation
 
-- `02__Blueprint/02__Algorithm-ROUGH-DRAFT.md`
+The rough draft and Blueprint v1 have been merged into:
+
 - `02__Blueprint/10__Algorithmic-Blueprint.md`
-- `02__Blueprint/11__Blueprint_v1.md`
-- `03__Programming-Assmt/04__Incremental-Dev-log.md`
-- `03__Programming-Assmt/13__Blueprint-Misalignment-Report.md`
 
+That file is now the only blueprint in `02__Blueprint/`. It is the final
+blueprint source of truth. `100__Election-Sim.cpp` remains the project source
+of truth.
+
+This report and the development log were retained as project documentation.
 The historical Week 15 folder was not changed.
