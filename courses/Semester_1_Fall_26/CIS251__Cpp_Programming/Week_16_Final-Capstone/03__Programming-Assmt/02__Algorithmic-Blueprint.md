@@ -15,8 +15,6 @@
 > - **Program:** FINAL-CAPSTONE: Simple Election Simulator
 > --- --- ---
 
----
-
 ## 🎯 Problem Statement
 
 Create a console election program that allows each registered voter to vote once
