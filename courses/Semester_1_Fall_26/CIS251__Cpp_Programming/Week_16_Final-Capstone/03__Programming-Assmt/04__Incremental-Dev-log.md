@@ -283,10 +283,48 @@ This preserves the skeleton's structure and does not introduce separate files, r
 
 ### 2. Begin Building out the CPP file
 
+6:36 am
+
+#### 2.1 **Addressing the `-Wunused-parameter` Warnings**:
+
+I'm going to look at addressing these errors. What exactly do they mean? Lets find out.
+
+**Full Warning Set:**
+
+```sh
+100__Election-Sim.cpp: In member function 'bool User::recordVote(std::string)':
+100__Election-Sim.cpp:78:26: warning: unused parameter 'filename' [-Wunused-parameter]
+   78 |   bool recordVote(string filename)
+      |                   ~~~~~~~^~~~~~~~
+100__Election-Sim.cpp: In function 'bool isValidName(const std::string&)':
+100__Election-Sim.cpp:201:32: warning: unused parameter 'name' [-Wunused-parameter]
+  201 | bool isValidName(const string &name)
+      |                  ~~~~~~~~~~~~~~^~~~
+100__Election-Sim.cpp: In function 'bool loadUsers(const std::string&, std::vector<User>&)':
+100__Election-Sim.cpp:208:30: warning: unused parameter 'filename' [-Wunused-parameter]
+  208 | bool loadUsers(const string &filename, vector<User> &users)
+      |                ~~~~~~~~~~~~~~^~~~~~~~
+100__Election-Sim.cpp:208:54: warning: unused parameter 'users' [-Wunused-parameter]
+  208 | bool loadUsers(const string &filename, vector<User> &users)
+      |                                        ~~~~~~~~~~~~~~^~~~~
+100__Election-Sim.cpp: In function 'bool hasVoted(const std::vector<User>&, std::string)':
+100__Election-Sim.cpp:214:35: warning: unused parameter 'users' [-Wunused-parameter]
+  214 | bool hasVoted(const vector<User> &users, string name)
+      |               ~~~~~~~~~~~~~~~~~~~~^~~~~
+100__Election-Sim.cpp:214:49: warning: unused parameter 'name' [-Wunused-parameter]
+  214 | bool hasVoted(const vector<User> &users, string name)
+      |                                          ~~~~~~~^~~~
+100__Election-Sim.cpp: In function 'int getTotalVotes(std::string)':
+100__Election-Sim.cpp:228:26: warning: unused parameter 'filename' [-Wunused-parameter]
+  228 | int getTotalVotes(string filename)     |                   ~~~~~~~^~~~~~~~
+```
+
+Ok, now let's looks the `filename` parameter
 
 
 
-...
+
+
 
 
 
