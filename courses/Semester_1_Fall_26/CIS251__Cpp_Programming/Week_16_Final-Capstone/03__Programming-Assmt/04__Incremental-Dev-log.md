@@ -387,3 +387,10 @@ Welcome!
 #### 2.3 **`loadUsers()`**
 
 NEXT! - Pausing AFK temporarily
+
+---
+
+
+3:06 pm - Resuming log
+
+- #DECISION: I'm thinking it would be useful to add a unique ID to each vote record, first column `ID`
