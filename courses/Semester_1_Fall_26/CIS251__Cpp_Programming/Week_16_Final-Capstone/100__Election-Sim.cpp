@@ -1,12 +1,4 @@
 /**
- * @brief Election Simulator - Week 15 compile skeleton (CIS-251).
- * @author Eric L. Hepperle
- * @date 2026-11-30
- * @version 1.03
- * @ai_use Design reviewed with AI; see 07_AI_Studio_Review.md
- */
-
-/**
  * @brief Election Simulator — Week 16 C++ programming assignment:
  *         Capstone: The Object-Oriented Logic & Architecture Challenge.
  *
@@ -23,13 +15,15 @@
  * 
  * @description: [ADD description here ... election simulator ... yada, yada ...]
  *
- * @status WIP - Distance addition works, but doesn't handle differnet units
+ * @status WIP - Starting from compile skeleton.
  *
  * @author Eric L. Hepperle
- * @date 2026-11-07
+ * @date 2026-12-06
  * @updated --
  * @version 1.0
  *
+ * @ai_use Design reviewed with AI; see 07_AI_Studio_Review.md
+ * 
  * @see https://github.com/codewizard13
  */ 
 
