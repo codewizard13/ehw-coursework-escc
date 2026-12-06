@@ -103,6 +103,8 @@ bool declareWinner();
 void displayClose();
 // LATER: void sortUsersByEpoch(vector<User> &users);
 
+/* ------------ MAIN ---------------  */
+
 int main()
 {
   string firstName, lastName, fullName, choiceText;
@@ -125,8 +127,11 @@ int main()
     return 1;
   }
 
+  // If we have a valid name then build fullname
   fullName = firstName + " " + lastName;
-  User currentUser(fullName); // only after the name is valid
+
+  // Instantiate current user by fullname
+  User currentUser(fullName);
 
   cout << "Thank you " << fullName << ". Please wait while we check your status...\n\n";
 
