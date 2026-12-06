@@ -109,6 +109,9 @@ A challenge I foresee right off the bat is aligning my pseudocode blueprint with
 
 ---
 
+5:07 am 
+
+- Done migrating blueprint files into own folder for consolidation. The next step is to ask AI to identify any misalignments in the blueprint vs the skeleton, with the latter being the SOT (source of truth)
 
 
 
