@@ -38,13 +38,13 @@ not used as the active project source.
 
 ```cpp
 string votesRecordFilename = "votes_recorded.txt";
-const int VOTER_BASE_TTL = 4;
+const int VOTER_BASE_TOTAL = 4;
 const int MAX_TRIES = 4;
 const int MAX_NAME_LEN = 250;
 vector<User> users;
 ```
 
-- `VOTER_BASE_TTL` determines when `declareWinner()` runs.
+- `VOTER_BASE_TOTAL` determines when `declareWinner()` runs.
 - `MAX_TRIES` exists in the source but is not used by the active `main()` flow.
 - `MAX_NAME_LEN` limits each name part.
 - `votesRecordFilename` identifies the only active vote-record file.
@@ -150,7 +150,7 @@ before construction in `main()` by `isValidName()`.
 22. Stop with an error if the write fails.
 23. Call `getTotalVotes(votesRecordFilename)`.
 24. Stop with a damaged-record error if the result is `-1`.
-25. If the result equals `VOTER_BASE_TTL`, call `declareWinner()`.
+25. If the result equals `VOTER_BASE_TOTAL`, call `declareWinner()`.
 26. Call `displayClose()`.
 27. End the program successfully.
 
@@ -175,7 +175,7 @@ not count that vote.
 
 ## 🏆 Winner Logic
 
-After `getTotalVotes()` reports `VOTER_BASE_TTL`, call `declareWinner()`.
+After `getTotalVotes()` reports `VOTER_BASE_TOTAL`, call `declareWinner()`.
 
 1. Count Elves and Dwarves from the loaded vote records.
 2. Elves win if they have more Elves than Dwarves.
@@ -203,7 +203,7 @@ the active blueprint.
 - Malformed files produce an error and stop.
 - A failed write does not count as a vote.
 - Elves and Dwarves can be counted from the one vote-record file.
-- The correct winner is declared at `VOTER_BASE_TTL`.
+- The correct winner is declared at `VOTER_BASE_TOTAL`.
 - The active program compiles without warnings.
 
 ---

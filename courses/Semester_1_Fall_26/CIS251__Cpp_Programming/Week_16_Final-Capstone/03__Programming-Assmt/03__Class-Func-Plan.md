@@ -34,7 +34,7 @@ Status key:
 
 | Name | Kind | Value | Purpose | Status |
 |---|---|---|---|---|
-| `VOTER_BASE_TTL` | `const int` | `4` | Runs `declareWinner()` after the fourth valid vote | ✅ |
+| `VOTER_BASE_TOTAL` | `const int` | `4` | Runs `declareWinner()` after the fourth valid vote | ✅ |
 | `MAX_TRIES` | `const int` | `4` | Reserved retry limit | ✅ declared; retry loops 🔧 |
 | `MAX_NAME_LEN` | `const int` | `250` | Maximum length allowed for one name part | ✅ declared; validation 🔧 |
 | `votesRecordFilename` | `string` | `"votes_recorded.txt"` | Single vote-record file | ✅ |
@@ -405,7 +405,7 @@ Source: `displayClose()`.
 
 ## 🏆 7. Winner and Tie Plan
 
-After `getTotalVotes()` reaches `VOTER_BASE_TTL`, `declareWinner()` should:
+After `getTotalVotes()` reaches `VOTER_BASE_TOTAL`, `declareWinner()` should:
 
 1. Count Elves and Dwarves from the loaded records.
 2. Elves win if they have more votes.

@@ -87,7 +87,7 @@ public:
 string votesRecordFilename = "votes_recorded.txt";
 
 // Constants
-const int VOTER_BASE_TTL = 4;
+const int VOTER_BASE_TOTAL = 4;
 const int MAX_TRIES = 4;
 const int MAX_NAME_LEN = 250;
 
@@ -174,7 +174,7 @@ int main()
     cout << "Error: the voter records are damaged\n";
     return 1;
   }
-  if (totalVotes == VOTER_BASE_TTL)
+  if (totalVotes == VOTER_BASE_TOTAL)
   {
     declareWinner();
   }

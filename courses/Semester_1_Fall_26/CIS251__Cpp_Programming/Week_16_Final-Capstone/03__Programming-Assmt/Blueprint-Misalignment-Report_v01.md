@@ -18,7 +18,7 @@ The updated blueprints now match the following source details:
 
 1. First and last names are read and validated separately.
 2. `isValidName()` validates one name part.
-3. `VOTER_BASE_TTL` is the active threshold constant.
+3. `VOTER_BASE_TOTAL` is the active threshold constant.
 4. `MAX_TRIES` is documented only as an available constant, not as active
    retry behavior.
 5. `votes_recorded.txt` is the only vote-record file.
@@ -69,7 +69,7 @@ and use epoch plus input order if epochs are equal.
 11. Call `castVote()`.
 12. Call `recordVote(votesRecordFilename)`.
 13. Count valid records and call `declareWinner()` when total equals
-    `VOTER_BASE_TTL`.
+    `VOTER_BASE_TOTAL`.
 14. Display the closing message.
 
 ## Final Blueprint Consolidation

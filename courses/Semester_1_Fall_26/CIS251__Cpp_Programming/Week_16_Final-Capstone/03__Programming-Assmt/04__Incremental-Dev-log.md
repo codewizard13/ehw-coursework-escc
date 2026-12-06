@@ -189,9 +189,9 @@ The skeleton is the source of truth. The algorithmic blueprint should be revised
    - Remove this from the blueprint unless it is being added to the implementation.
 
 8. **The threshold constant differs**
-   - Skeleton defines `VOTER_BASE_TTL = 4` (`election_skeleton.cpp`).
-   - Blueprint uses an undefined `REGISTERED_VOTERS_TTL`.
-   - Change to `VOTER_BASE_TTL = 4` or consistently rename it to a clearer descriptive name such as `REGISTERED_VOTER_COUNT`.
+   - Skeleton defines `VOTER_BASE_TOTAL = 4` (`election_skeleton.cpp`).
+   - Blueprint uses an undefined `REGISTERED_VOTERS_TOTAL`.
+   - Change to `VOTER_BASE_TOTAL = 4` or consistently rename it to a clearer descriptive name such as `REGISTERED_VOTER_COUNT`.
 
 9. **The menu choice is read only once**
    - Skeleton reads one choice and validates it once; `A` or `B` is accepted case-insensitively through `castVote()` (`election_skeleton.cpp`).
@@ -238,7 +238,7 @@ A skeleton-aligned main flow should be:
 10. Call `castVote()`.
 11. Call `recordVote(votesRecordFilename)`.
 12. Count valid vote records.
-13. If the count reaches `VOTER_BASE_TTL`, call `declareWinner()`.
+13. If the count reaches `VOTER_BASE_TOTAL`, call `declareWinner()`.
 14. Display the closing message.
 
 This preserves the skeleton's structure and does not introduce separate files, result reporting, retry loops, or a cheat code that are absent from the source of truth.
