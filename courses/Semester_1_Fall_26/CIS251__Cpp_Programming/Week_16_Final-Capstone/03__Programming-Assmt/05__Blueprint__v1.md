@@ -36,11 +36,10 @@ student should add that context in their own words.
 | The winner check occurs when the valid vote count equals `VOTER_BASE_TOTAL` (`4`). | Count reaches 4 | Count below 4: no winner check |
 | A missing vote file represents an empty first run; malformed or unreadable records are errors. | Missing file loads no existing voters | Damaged record: report an error rather than accepting it |
 
-**Tie-rule conflict to resolve:** `100__Election-Sim.cpp` has a TODO comment
-saying the second-to-last voter by epoch wins a tie. The blueprint and class
-plan instead say that this voter's party loses and the opposite party wins.
-The implementation is still a stub. The student must choose and record the
-intended rule before implementing `declareWinner()`.
+**Tie rule:** if the vote count is tied, the party of the second-to-last voter
+by epoch wins. For example, if that voter's party is Elves, Elves win the tie.
+If epochs are equal, later input order is treated as later. The winner
+implementation is still a stub.
 
 ## 🧱 Data Dictionary and Design Choice
 
@@ -105,7 +104,10 @@ FOR each line until end-of-file
     INCREMENT valid vote count
 END FOR
 IF count is invalid, report error and stop
-IF count equals VOTER_BASE_TOTAL, count parties and apply the chosen winner/tie rule
+IF count equals VOTER_BASE_TOTAL, count parties; if tied, the second-to-last
+    voter's party wins (use input order to break equal-epoch ties)
+OTHERWISE party with most votes wins
+IF WE have a winner, display ELECTION RESULTS MESSAGE
 DISPLAY closing message
 END
 ```
@@ -159,6 +161,6 @@ Test that will prove this decision works: ____
 
 Prepared from the project files in `03__Programming-Assmt`. In particular,
 `100__Election-Sim.cpp` is the active source, and its TODOs distinguish the
-current skeleton from the documented intended design. The tie-rule conflict is
-left explicit for the student to resolve. This is Blueprint v1, dated
-2026-12-06; retain this version if making a later revision.
+current skeleton from the documented intended design. The tie rule is the
+student's confirmed decision: the second-to-last voter's party wins. This is
+Blueprint v1, dated 2026-12-06; retain this version if making a later revision.

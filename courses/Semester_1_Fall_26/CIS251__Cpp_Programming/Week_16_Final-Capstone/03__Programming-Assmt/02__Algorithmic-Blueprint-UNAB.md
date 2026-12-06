@@ -181,12 +181,12 @@ After `getTotalVotes()` reports `VOTER_BASE_TOTAL`, call `declareWinner()`.
 2. Elves win if they have more Elves than Dwarves.
 3. Dwarves win if they have more Dwarves than Elves.
 4. If the counts tie, find the second-to-last voter by epoch.
-5. The second-to-last party loses the tie.
-6. The opposite party wins.
+5. That voter's party wins the tie.
 
-The tie implementation must define a deterministic method for equal epochs,
-such as using later input order. Epoch and input order are the authoritative
-inputs for this tie-break rule.
+Epoch and input order are the authoritative inputs for this tie-break rule.
+
+> - **#NOTE:** It is highly unlikely that 2 epochs will be the same, so no comparison beyond that should be necessary to determine which vote was earlier. If we needed to implement that at some point, this is what we'd check: If epochs are equal, use later input order to identify which record is later.
+
 
 The active source does not implement a `"Rumplestiltskin"` cheat code,
 percentages, a results file, or result rereading. These items are not part of

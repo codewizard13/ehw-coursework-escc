@@ -367,7 +367,7 @@ party and election decision.
 
 #### Tie-Break Result
 
-The tie still uses the party of the second-to-last voter:
+The tie uses the party of the second-to-last voter:
 
 ```sh
 
@@ -375,8 +375,8 @@ The tie still uses the party of the second-to-last voter:
     *        TIE-BREAK         *
     ****************************
 
-    Second-to-last voter: [Dwarves]
-    Opposite party wins: [Elves]
+    Second-to-last voter: [Elves]
+    Tie-break winner: [Elves]
 
     The Elves are the winners!
     ----------------------------
@@ -411,10 +411,10 @@ After `getTotalVotes()` reaches `VOTER_BASE_TOTAL`, `declareWinner()` should:
 2. Elves win if they have more votes.
 3. Dwarves win if they have more votes.
 4. For a tie, find the second-to-last voter by epoch.
-5. Make the opposite party the winner.
+5. The second-to-last voter's party wins.
 
 For a tie, if epochs match, later input order should be treated as later.
-The party of the second-to-last voter loses; the other party wins.
+The party of the second-to-last voter wins.
 
 The active source does not implement the cheat code, election results file,
 or percentage reporting.
