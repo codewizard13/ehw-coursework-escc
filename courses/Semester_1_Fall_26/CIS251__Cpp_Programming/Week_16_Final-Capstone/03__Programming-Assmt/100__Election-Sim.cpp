@@ -6,13 +6,13 @@
  * @assignment Week 16 Programming Assignment
  * @lesson_focus Capstone: The Object-Oriented Logic & Architecture Challenge.
  *
- * @instructions: Identify a real problem, decide how it should be solved, and 
+ * @instructions: Identify a real problem, decide how it should be solved, and
  *     document your reasoning before AI generates code. Use Google AI Studio
  *     as your coding assistant. You may ask it to write most or all
  *     implementation code, but you must understand, test, and explain every
  *     submitted part. A program you cannot explain does not
  *     demonstrate mastery.
- * 
+ *
  * @description: [ADD description here ... election simulator ... yada, yada ...]
  *
  * @status WIP - Starting from compile skeleton.
@@ -23,9 +23,9 @@
  * @version 1.0
  *
  * @ai_use Design reviewed with AI; see 07_AI_Studio_Review.md
- * 
+ *
  * @see https://github.com/codewizard13
- */ 
+ */
 
 #include <iostream>
 #include <string>
@@ -36,9 +36,6 @@
 #include <vector>
 #include <algorithm>
 using namespace std;
-
-
-
 
 class User
 {
@@ -86,9 +83,6 @@ public:
   }
 };
 
-
-
-
 // Global Vars
 string votesRecordFilename = "votes_recorded.txt";
 
@@ -108,7 +102,6 @@ int getTotalVotes(string filename);
 bool declareWinner();
 void displayClose();
 // LATER: void sortUsersByEpoch(vector<User> &users);
-
 
 int main()
 {
@@ -189,8 +182,11 @@ int main()
 
 void displayWelcome()
 {
-  cout << "\n******** START PROGRAM *************\n";
-  cout << "Welcome!\n";
+  cout << "\n************* START PROGRAM **************\n";
+  cout << "*                                        *\n";
+  cout << "*  Welcome! Election Simulator is ready. *\n";
+  cout << "*                                        *\n";
+  cout << "------------------------------------------\n";
 }
 
 // Prompts, then reads one whole line. Returns false if input ended.

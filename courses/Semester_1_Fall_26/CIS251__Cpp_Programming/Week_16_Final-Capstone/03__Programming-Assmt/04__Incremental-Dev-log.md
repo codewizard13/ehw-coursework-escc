@@ -360,7 +360,23 @@ My approache now is just going to be start at the top of `main()` and work my wa
 
 **`displayWelcome()**:
 
+Added better user-friendly self-commenting output.
 
+**Original:**
 
+```sh
+******** START PROGRAM *************
+Welcome!
+```
+
+**Updated:**
+
+```sh
+************* START PROGRAM **************
+*                                        *
+*  Welcome! Election Simulator is ready. *
+*                                        *
+------------------------------------------
+```
 
 ---
