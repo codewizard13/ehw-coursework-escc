@@ -131,7 +131,6 @@ or wants to avoid copying a vector or string.
 `displayWelcome()` opens every program run:
 
 ```sh
-
 ******** START PROGRAM *************
                 Welcome!
      Election Simulator is ready.

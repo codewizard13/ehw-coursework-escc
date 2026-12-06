@@ -358,7 +358,7 @@ My approache now is just going to be start at the top of `main()` and work my wa
 
 ---
 
-**`displayWelcome()**:
+#### 2.2: **`displayWelcome()`**
 
 Added better user-friendly self-commenting output.
 
@@ -380,3 +380,10 @@ Welcome!
 ```
 
 ---
+
+
+7:20 am
+
+#### 2.3 **`loadUsers()`**
+
+NEXT! - Pausing AFK temporarily
