@@ -63,6 +63,8 @@ characters in fields. Name validation already disallows `|` in each name part.
 The source code currently contains TODOs for file parsing and writing, so this
 format is a planned design, not verified working behavior.
 
+> - [ ] //TODO: policy for malformed lines, duplicate IDs/names, and | characters in fields
+
 ## 🏛️ Class and Function Responsibilities
 
 | Unit | Responsibility |
@@ -80,8 +82,7 @@ format is a planned design, not verified working behavior.
 
 **Intended class invariant:** after a vote is accepted, `alreadyVoted` is true,
 `party` is either `"Elves"` or `"Dwarves"`, and the vote epoch, date, and time
-are set. `castVote()` is the method intended to protect this invariant; its
-current implementation does not yet set all of these fields.
+are set. `castVote()` is the method intended to protect this invariant.
 
 ## 🔄 Compact Algorithm
 
@@ -114,7 +115,7 @@ END
 
 The file-reading loop terminates at end-of-file or at the first malformed
 record. Name and ballot input are single attempts in the current `main()`; the
-declared `MAX_TRIES` constant is not used for retries.
+declared `MAX_TRIES` constant is intended to be used for retries, but remains unimplemented.
 
 ## 🧪 Hand Predictions to Complete Before Testing
 
@@ -157,10 +158,3 @@ Test that will prove this decision works: ____
 - Independently calculate expected test results; do not ask AI to create
   reflection, decision history, or test observations.
 
-## 📌 Source and Revision Note
-
-Prepared from the project files in `03__Programming-Assmt`. In particular,
-`100__Election-Sim.cpp` is the active source, and its TODOs distinguish the
-current skeleton from the documented intended design. The tie rule is the
-student's confirmed decision: the second-to-last voter's party wins. This is
-Blueprint v1, dated 2026-12-06; retain this version if making a later revision.
