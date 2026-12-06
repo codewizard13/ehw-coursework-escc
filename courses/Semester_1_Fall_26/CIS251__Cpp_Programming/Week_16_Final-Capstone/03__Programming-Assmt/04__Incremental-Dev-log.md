@@ -402,3 +402,20 @@ NEXT! - Pausing AFK temporarily
 3:32 pm
 
 - Done using VSCODE Copilot to generate `Blueprint__v1.md`. Currently reviewing for accuracy.
+
+3:54 pm
+
+- #DECISION: Confirmed the tie rule: when vote counts tie, the second-to-last voter's party wins.
+- Aligned the assignment Markdown documents with this rule and the C++ TODO comment.
+
+4:03 pm
+
+- Clarified the blueprint's `castVote()` invariant and documented that `MAX_TRIES` is intended for retries but is not implemented.
+- Added a TODO to decide how to handle malformed records, duplicate IDs/names, and `|` characters in fields.
+- Removed the source and revision note from the blueprint.
+
+4:15 pm
+
+- Numbered the blueprint rules R1–R7 and noted the question of how to handle equal-epoch votes.
+- Added an explanation of what the data dictionary documents.
+- Updated the planned vote-record format to include `ID` as its first field.
