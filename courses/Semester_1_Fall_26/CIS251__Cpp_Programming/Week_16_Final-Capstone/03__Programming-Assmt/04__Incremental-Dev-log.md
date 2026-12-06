@@ -238,11 +238,22 @@ This preserves the skeleton's structure and does not introduce separate files, r
 
 5:37 am
 
-- Cloned `100_Election-Sim.cpp` from `election_skeleton.cpp`
+- Cloned the active `100__Election-Sim.cpp` from the historical
+  `00__wk-15-ref/election_skeleton.cpp` source.
 
 5:42 am 
 
 - Updated file comment for accuracy and medium detail
+
+6:10 am
+
+- Aligned the active rough draft and both algorithmic-blueprint documents with
+  `100__Election-Sim.cpp`.
+- Updated the blueprint misalignment report with current paths and current
+  source-of-truth terminology.
+- Removed active-document assumptions about separate party/already-voted/result
+  files, retry loops, and the cheat code.
+- Preserved `00__wk-15-ref/` without changes.
 
 ---
 
