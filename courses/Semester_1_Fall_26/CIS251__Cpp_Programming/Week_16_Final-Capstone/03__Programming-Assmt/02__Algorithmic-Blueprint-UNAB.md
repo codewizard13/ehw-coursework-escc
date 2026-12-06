@@ -210,8 +210,7 @@ the active blueprint.
 
 ## 🚫 Deferred or Not Implemented
 
-The following items are not part of the active source and should not be added
-unless the implementation and blueprint are updated together:
+The following items are planned, but deffered unless time permits and considered optional. They not part of the active source and should not be added unless the implementation and blueprint are updated together:
 
 - `"Rumplestiltskin"` cheat code.
 - Separate Elf or Dwarf vote files.
