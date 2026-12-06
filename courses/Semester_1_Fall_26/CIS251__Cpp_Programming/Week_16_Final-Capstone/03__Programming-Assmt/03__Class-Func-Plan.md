@@ -128,58 +128,69 @@ or wants to avoid copying a vector or string.
 
 ### 🧩 Welcome Banner
 
-Expected output:
+`displayWelcome()` opens every program run:
 
 ```sh
 
 ******** START PROGRAM *************
-Welcome!
+                Welcome!
+     Election Simulator is ready.
 ```
 
-Source: `displayWelcome()`.
+This layout separates the start ornament from the welcome text. It is
+self-documenting, easy to scan, and does not reveal vote totals.
 
-### 🧩 First-Name Prompt
+### 🧩 Name Entry
 
-The prompt is printed without a newline:
+#### First Name
+
+`readLine()` prints the prompt and leaves the cursor on the same line:
 
 ```sh
-Please enter your first name:
+Please enter your first name: [Jane]
 ```
 
-Source: `readLine("Please enter your first name: ", firstName)`.
-
-### 🧩 Last-Name Prompt
+#### Last Name
 
 ```sh
-Please enter your last name:
+Please enter your last name: [Doe]
 ```
 
-Source: `readLine("Please enter your last name: ", lastName)`.
+The brackets above indicate an example user entry. They are not printed.
 
-### 🧩 Input-End Error
+#### Invalid Name
 
-```sh
-Error: could not read your name
-```
-
-Shown if either name prompt reaches end-of-input.
-
-### 🧩 Invalid-Name Error
+Invalid input for either name part is reported as:
 
 ```sh
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!  INVALID NAME ENTERED  !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Name must be at least 2 characters,
+contain no spaces or "|",
+and be 250 characters or fewer.
 Error: the name is not valid
 ```
 
-`isValidName()` checks one name part:
+`isValidName()` validates one name part. The general error text also remains
+available if a simpler message is preferred.
 
-- At least 2 characters.
-- No spaces.
-- No `|` character.
-- No more than `MAX_NAME_LEN` characters.
+#### Input Ended
+
+If either prompt cannot read a line:
+
+```sh
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!     INPUT UNAVAILABLE     !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Error: could not read your name
+```
 
 ### 🧩 Status-Check Message
 
-For a valid `fullName`, the output is:
+After the name is valid and before the file is loaded:
 
 ```sh
 Thank you Jane Doe. Please wait while we check your status...
@@ -188,44 +199,65 @@ Thank you Jane Doe. Please wait while we check your status...
 
 The name shown here is an example.
 
-### 🧩 Voter-Record Load Error
+### 🧩 Voter-Record File Status
+
+#### Load Error
 
 ```sh
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!  VOTER RECORD FILE ERROR  !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 Error: could not read the voter records
 ```
 
-Shown if `loadUsers()` returns false.
+This may mean the file is unreadable or malformed. A missing file is treated as
+an empty first-run list; it is not an error.
 
-### 🧩 Duplicate-Voter Error
+#### Duplicate Voter
 
 ```sh
+
+****************************
+*  DUPLICATE VOTE CHECK  *
+****************************
 Sorry, our records show you've already voted.
 ```
 
-This case-insensitive duplicate check ends the program without a new vote.
+The duplicate check is case-insensitive. The program ends without recording
+another vote.
 
 ### 🧩 Ballot Menu
+
+`displayMenu()` should clearly separate the menu ornament from the choices:
 
 ```sh
 
 ******** MENU **********************
+Please choose a party:
+
 A) Elves
 B) Dwarves
-```
 
-Source: `displayMenu()`.
+-------------------------------
+```
 
 ### 🧩 Ballot-Choice Prompt
 
 ```sh
-Enter A or B:
+Enter A or B: [A]
 ```
 
-The value must contain exactly one character.
+The brackets indicate example input. The actual choice must contain exactly
+one character.
 
-### 🧩 Choice Length or Value Error
+#### Invalid Ballot Choice
 
 ```sh
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!  INVALID BALLOT CHOICE  !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 Error: vote choice must be either A or B
 ```
 
@@ -234,43 +266,65 @@ character.
 
 ### 🧩 Successful Vote Record
 
-The current skeleton stub prints:
+The current skeleton prints:
 
 ```sh
 Vote recorded to votes_recorded.txt!
 ```
 
-The final implementation should append exactly this pipe-delimited record:
+The final implementation appends exactly one pipe-delimited record:
 
 ```sh
 date|time|epoch|name|party
 ```
 
-Example:
+Example saved line:
 
 ```sh
 Saturday, December 6, 2026|6:53 AM|1765032781|Jane Doe|Elves
 ```
 
-### 🧩 Vote-Write Error
+For user feedback, a successful write may use a complete status block:
 
 ```sh
+
+****************************
+*    VOTE RECORD SAVED    *
+****************************
+Thank you, Jane Doe. Your vote has been recorded.
+```
+
+Names and status text are examples. The current source prints only the
+`Vote recorded to ...!` message and should be expanded consistently after the
+file-writing code is implemented.
+
+#### Vote-Write Error
+
+```sh
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!    VOTE RECORD FAILED    !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 Your vote could not be recorded.
 ```
 
-Shown if `recordVote()` returns false.
+No count is changed after this error.
 
-### 🧩 Vote-Count Error
+### 🧩 Vote-Count Status
+
+#### Damaged or Unreadable Records
 
 ```sh
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!   VOTE COUNT UNAVAILABLE !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 Error: the voter records are damaged
 ```
 
-Shown if `getTotalVotes()` returns `-1`.
+This is shown when `getTotalVotes()` returns `-1`.
 
-### 🧩 Current Count Placeholder
-
-The unimplemented `getTotalVotes()` currently prints:
+#### Count Placeholder
 
 ```sh
 Getting total votes code goes here ...
@@ -280,32 +334,71 @@ This placeholder must be removed once the function counts valid lines.
 
 ### 🧩 Winner Declaration
 
-`declareWinner()` is a stub. Its planned console behavior must be implemented
-consistently with the same winner and tie rules used by the Election Simulator.
-No final console format is defined in the source, so this plan does not invent
-one.
+`declareWinner()` is a stub. The active blueprint has no candidate names,
+percentages, or result file, so the winner display should stay focused on the
+party and election decision.
 
-Example winner-state output may use:
-
-```sh
-Elves win.
-```
-
-or:
+#### Elves Win
 
 ```sh
-Dwarves win.
+
+    ****************************
+    *       ELECTION OVER      *
+    ****************************
+      
+    The Elves are the winners!
+
+    Congratulations to the Elves!
+    ----------------------------
 ```
 
-Those strings are not in the current source and are placeholders for the
-implementation decision.
+#### Dwarves Win
+
+```sh
+
+    ****************************
+    *       ELECTION OVER      *
+    ****************************
+
+    The Dwarves are the winners!
+
+    Congratulations to the Dwarves!
+    ----------------------------
+```
+
+#### Tie-Break Result
+
+The tie still uses the party of the second-to-last voter:
+
+```sh
+
+    ****************************
+    *        TIE-BREAK         *
+    ****************************
+
+    Second-to-last voter: [Dwarves]
+    Opposite party wins: [Elves]
+
+    The Elves are the winners!
+    ----------------------------
+```
+
+The bracketed values are implementation placeholders, not printed brackets.
+Vote totals and registered-voter totals should remain hidden from regular
+voters unless the project requirements are explicitly expanded.
 
 ### 🧩 End Banner
+
+`displayClose()` closes every successful or threshold-ending run:
 
 ```sh
 
 ******** END PROGRAM ***************
+      Thank you for voting.
+*******************************
 ```
+
+No totals are displayed here.
 
 Source: `displayClose()`.
 

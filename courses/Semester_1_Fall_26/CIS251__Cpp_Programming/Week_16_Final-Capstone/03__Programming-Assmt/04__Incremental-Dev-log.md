@@ -345,6 +345,16 @@ My approache now is just going to be start at the top of `main()` and work my wa
 - Standardized class headings with `🧍` and function headings/output sections
   with `🧩`.
 
+7:01 am
+
+- Updated only the Console Output Plan section in
+  `03__Programming-Assmt/03__Class-Func-Plan.md`.
+- Added detailed ornaments, grouped status blocks, and user-friendly layouts
+  for prompts, validation errors, file errors, vote recording, winner states,
+  tie handling, and program closure.
+- Kept the output plan aligned with the current source: no result file,
+  percentages, candidate names, or regular-voter totals were introduced.
+
 
 ---
 
