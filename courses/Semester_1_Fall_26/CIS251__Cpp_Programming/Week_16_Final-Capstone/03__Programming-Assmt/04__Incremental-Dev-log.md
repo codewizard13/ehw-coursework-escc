@@ -319,7 +319,21 @@ I'm going to look at addressing these errors. What exactly do they mean? Lets fi
   228 | int getTotalVotes(string filename)     |                   ~~~~~~~^~~~~~~~
 ```
 
-Ok, now let's looks the `filename` parameter
+Ok, now let's looks the `filename` parameter.
+
+Aha - I resolved the warning simply by printing the filename -- the key was just to call the parameter in the function body.
+
+
+---
+
+6:46 am
+
+My approache now is just going to be start at the top of `main()` and work my way down.
+
+---
+
+**`displayWelcome()**:
+
 
 
 
