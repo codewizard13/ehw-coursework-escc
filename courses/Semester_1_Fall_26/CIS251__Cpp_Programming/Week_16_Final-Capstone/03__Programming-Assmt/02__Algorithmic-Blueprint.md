@@ -40,13 +40,13 @@ not used as the active project source.
 string votesRecordFilename = "votes_recorded.txt";
 const int VOTER_BASE_TOTAL = 4;
 const int MAX_TRIES = 4;
-const int MAX_NAME_LEN = 250;
+const int MAX_NAME_LENGTH = 250;
 vector<User> users;
 ```
 
 - `VOTER_BASE_TOTAL` determines when `declareWinner()` runs.
 - `MAX_TRIES` exists in the source but is not used by the active `main()` flow.
-- `MAX_NAME_LEN` limits each name part.
+- `MAX_NAME_LENGTH` limits each name part.
 - `votesRecordFilename` identifies the only active vote-record file.
 - `users` stores loaded `User` records.
 
@@ -78,7 +78,7 @@ Elf, Dwarf, last-voter, or election-results files.
 3. `isValidName()` validates one name part, not the combined full name.
 4. A name part must contain at least 2 characters.
 5. A name part cannot contain spaces or the `|` character.
-6. A name part cannot exceed `MAX_NAME_LEN`.
+6. A name part cannot exceed `MAX_NAME_LENGTH`.
 7. A or a selects Elves.
 8. B or b selects Dwarves.
 9. A missing vote file means the election has no existing votes.

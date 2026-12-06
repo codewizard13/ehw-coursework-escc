@@ -89,7 +89,7 @@ string votesRecordFilename = "votes_recorded.txt";
 // Constants
 const int VOTER_BASE_TOTAL = 4;
 const int MAX_TRIES = 4;
-const int MAX_NAME_LEN = 250;
+const int MAX_NAME_LENGTH = 250;
 
 // Function Prototypes
 void displayWelcome();
@@ -208,7 +208,7 @@ bool readLine(const string &prompt, string &text)
 // Checks ONE name part (first or last)
 bool isValidName(const string &name)
 {
-  // TODO: 2+ chars, no spaces, no '|', length <= MAX_NAME_LEN
+  // TODO: 2+ chars, no spaces, no '|', length <= MAX_NAME_LENGTH
   return true;
 }
 

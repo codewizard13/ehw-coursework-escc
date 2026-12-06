@@ -36,7 +36,7 @@ Status key:
 |---|---|---|---|---|
 | `VOTER_BASE_TOTAL` | `const int` | `4` | Runs `declareWinner()` after the fourth valid vote | ✅ |
 | `MAX_TRIES` | `const int` | `4` | Reserved retry limit | ✅ declared; retry loops 🔧 |
-| `MAX_NAME_LEN` | `const int` | `250` | Maximum length allowed for one name part | ✅ declared; validation 🔧 |
+| `MAX_NAME_LENGTH` | `const int` | `250` | Maximum length allowed for one name part | ✅ declared; validation 🔧 |
 | `votesRecordFilename` | `string` | `"votes_recorded.txt"` | Single vote-record file | ✅ |
 
 The registered-voter threshold and vote totals are not displayed to regular

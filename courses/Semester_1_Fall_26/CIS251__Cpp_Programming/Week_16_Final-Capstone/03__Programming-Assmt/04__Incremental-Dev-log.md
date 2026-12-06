@@ -394,3 +394,8 @@ NEXT! - Pausing AFK temporarily
 3:06 pm - Resuming log
 
 - #DECISION: I'm thinking it would be useful to add a unique ID to each vote record, first column `ID`
+
+3:13 pm 
+
+- Replaced `_TTL` with `_TOTAL` and `_LEN` with `_LENGTH` for clarity
+
