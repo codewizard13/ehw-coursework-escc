@@ -1,3 +1,11 @@
+<!-- Custom stylesheet -->
+<link rel="stylesheet" href="../../_css/main.css">
+
+<!-- Site logo -->
+![Site Logo](/_pix/logos/logo-ehw-kb-h32.png)
+
+> [🏚️ README](../../../README.md) | [📁 Courses](../../index.md) | [📚 Vocabulary](../../Vocabulary.md) | [🗓️ Assignments Schedule](../Assignments_Schedule.md) | [🔖 Bookmark](#bookmark)
+
 # 🛠️ Incremental Development Log
 
 > --- --- ---
@@ -274,6 +282,8 @@ This preserves the skeleton's structure and does not introduce separate files, r
 
 
 ### 2. Begin Building out the CPP file
+
+
 
 
 ...
