@@ -1,0 +1,9 @@
+Eric L. Hepperle, 2026-12-06
+
+# FOLDER PURPOSE: 
+
+Assignment Starter Docs:
+
+- These are the documents that were provided by the course instructor for 
+  this week's assignment.
+
