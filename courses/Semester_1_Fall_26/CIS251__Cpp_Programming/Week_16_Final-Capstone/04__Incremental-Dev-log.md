@@ -94,13 +94,17 @@ These notes are from the project checklist:
 
 ## 🏗️ Incremental Implementation
 
-### 1. Begin Filling in Skeleton
+### 1. Align Pseudocode to Skeleton
 
 My time was severely limited on the Week 15 assignment, so I used AI to help evaluate alternative strategies and worked within the time crunch. Because I designed the original program logic myself, it was easy to spot AI suggestion errors quickly. However, the longer the document an AI produces, the more time it takes to review for issues and inconsistencies. I missed a few things because I hadn't wrangled the assistants into limiting their response length. In my experience, 300-500 words works best.
 
 A challenge I foresee right off the bat is aligning my pseudocode blueprint with the compile skeleton. I want the blueprint to be well-structured and to match the skeleton, and that will take some time before I can start coding in earnest.
 
+---
 
+12/06/26, 5:00 am
+
+> #NOTE: Since I'm on a time crunch to finish this final project, to keep me on track, I"m tracking how long it takes me to do what, therefore, I'll be including timestamps in this log periodically.
 
 
 ---
