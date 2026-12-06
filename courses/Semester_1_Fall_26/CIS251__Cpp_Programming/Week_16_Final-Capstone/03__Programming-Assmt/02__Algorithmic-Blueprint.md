@@ -1,11 +1,11 @@
 # 🗳️ Algorithmic Blueprint: Simple Election Simulator
 
-- **Course:** CIS-251 - C++ Programming
-- **Author:** Eric L. Hepperle
-- **Week:** 16 Final Capstone
-- **Final blueprint status:** Final blueprint source of truth
-- **Project source of truth:** `03__Programming-Assmt/100__Election-Sim.cpp`
-- **Historical reference:** `00__wk-15-ref/`
+> --- --- ---
+> - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
+> - **Assignment:** Week 16 — Capstone: The Object-Oriented Logic & Architecture Challenge
+> - **Author:** Eric L. Hepperle
+> - **Program:** FINAL-CAPSTONE: Simple Election Simulator
+> --- --- ---
 
 ---
 
