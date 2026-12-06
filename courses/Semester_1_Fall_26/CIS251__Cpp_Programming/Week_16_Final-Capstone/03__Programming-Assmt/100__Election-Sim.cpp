@@ -37,6 +37,9 @@
 #include <algorithm>
 using namespace std;
 
+
+
+
 class User
 {
 private:
@@ -78,10 +81,13 @@ public:
   bool recordVote(string filename)
   {
     // TODO: append one line: date|time|epoch|name|party
-    cout << "Vote recorded!\n";
+    cout << "Vote recorded to " << filename << "!\n";
     return true;
   }
 };
+
+
+
 
 // Global Vars
 string votesRecordFilename = "votes_recorded.txt";
@@ -103,10 +109,11 @@ bool declareWinner();
 void displayClose();
 // LATER: void sortUsersByEpoch(vector<User> &users);
 
+
 int main()
 {
   string firstName, lastName, fullName, choiceText;
-  char voteChoice = '\0'; // A or B
+  char voteChoice = '\0'; // init to nullchar
   vector<User> users;
 
   displayWelcome();
