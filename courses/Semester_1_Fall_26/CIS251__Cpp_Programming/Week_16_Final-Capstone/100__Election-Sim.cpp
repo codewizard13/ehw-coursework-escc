@@ -6,6 +6,33 @@
  * @ai_use Design reviewed with AI; see 07_AI_Studio_Review.md
  */
 
+/**
+ * @brief Election Simulator — Week 16 C++ programming assignment:
+ *         Capstone: The Object-Oriented Logic & Architecture Challenge.
+ *
+ * @course ESCC, CIS-251 - C++ Programming
+ * @assignment Week 16 Programming Assignment
+ * @lesson_focus Capstone: The Object-Oriented Logic & Architecture Challenge.
+ *
+ * @instructions: Identify a real problem, decide how it should be solved, and 
+ *     document your reasoning before AI generates code. Use Google AI Studio
+ *     as your coding assistant. You may ask it to write most or all
+ *     implementation code, but you must understand, test, and explain every
+ *     submitted part. A program you cannot explain does not
+ *     demonstrate mastery.
+ * 
+ * @description: [ADD description here ... election simulator ... yada, yada ...]
+ *
+ * @status WIP - Distance addition works, but doesn't handle differnet units
+ *
+ * @author Eric L. Hepperle
+ * @date 2026-11-07
+ * @updated --
+ * @version 1.0
+ *
+ * @see https://github.com/codewizard13
+ */ 
+
 #include <iostream>
 #include <string>
 #include <ctime>
