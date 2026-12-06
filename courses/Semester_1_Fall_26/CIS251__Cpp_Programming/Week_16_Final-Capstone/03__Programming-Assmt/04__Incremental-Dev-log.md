@@ -267,7 +267,13 @@ This preserves the skeleton's structure and does not introduce separate files, r
 
 ---
 
+6:27 am - 
 
+- Done consolidating blueprint files into one SOT file [02__Algorithmic-Blueprint](/03__Programming-Assmt/02__Algorithmic-Blueprint.md) and housekeeping / folder/file renaming/renumbering for better organization.
+- NEXT: Begin building out the CPP file
+
+
+### 2. Begin Building out the CPP file
 
 
 ...
