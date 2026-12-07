@@ -31,61 +31,61 @@ Below are the review questions for you to resolve, followed by a requirements-to
 
 ### A. Ambiguities in Business Rules & Algorithm Flow
 1. **R1 — Allowed Characters & Whitespace:**
-   - R1 forbids spaces and `|`, and enforces a 2–250 character length per name part. Should leading/trailing whitespace (such as tabs `\t` or accidental spaces around `" Jane "`) be trimmed before checking, or rejected outright?
-   - Are digits, punctuation (e.g., hyphens or apostrophes like `O'Connor`), or control characters allowed in `firstName` and `lastName`, or should validation restrict names to specific character sets?
-   - Since `fullName` joins two parts up to 250 characters each (up to 501 total), is there any maximum length limit on `fullName`?
+   - **1.01** R1 forbids spaces and `|`, and enforces a 2–250 character length per name part. Should leading/trailing whitespace (such as tabs `\t` or accidental spaces around `" Jane "`) be trimmed before checking, or rejected outright?
+   - **1.02** Are digits, punctuation (e.g., hyphens or apostrophes like `O'Connor`), or control characters allowed in `firstName` and `lastName`, or should validation restrict names to specific character sets?
+   - **1.03** Since `fullName` joins two parts up to 250 characters each (up to 501 total), is there any maximum length limit on `fullName`?
 2. **R2 — Existing Duplicates in the File:**
-   - What should happen if `votes_recorded.txt` already contains duplicate full names (e.g., from manual file editing) when `loadUsers` reads it? Should that trigger a malformed/invalid-file error, or load normally while still blocking any new vote from that name?
+   - **2.01** What should happen if `votes_recorded.txt` already contains duplicate full names (e.g., from manual file editing) when `loadUsers` reads it? Should that trigger a malformed/invalid-file error, or load normally while still blocking any new vote from that name?
 3. **R3 — Ballot Whitespace & Retry Constant:**
-   - If a voter types `" a "` or `"A "` with surrounding spaces, should whitespace be trimmed, or must raw input be strictly 1 character?
-   - Your narrative mentions an unimplemented `MAX_TRIES` constant, whereas the compact algorithm specifies single attempts for name and ballot input. For v1, are retries intentionally out of scope (single attempt), or do you plan to loop up to `MAX_TRIES`?
+   - **3.01** If a voter types `" a "` or `"A "` with surrounding spaces, should whitespace be trimmed, or must raw input be strictly 1 character?
+   - **3.02** Your narrative mentions an unimplemented `MAX_TRIES` constant, whereas the compact algorithm specifies single attempts for name and ballot input. For v1, are retries intentionally out of scope (single attempt), or do you plan to loop up to `MAX_TRIES`?
 4. **R5 — Winner Check & Pseudocode Branching:**
-   - In your **Compact Algorithm**, `OTHERWISE party with most votes wins` is aligned with `IF count equals VOTER_BASE_TOTAL`, which reads as though a winner is declared even when `count` is 1, 2, or 3—directly contradicting R5. Did you intend `OTHERWISE` to sit *inside* the `count == VOTER_BASE_TOTAL` branch (as the non-tie case)?
-   - What should happen if `votes_recorded.txt` **already** has 4 or more valid votes when a user runs the program? Should the program close/refuse voting before accepting a 5th voter, or allow a 5th vote and simply skip the winner check (`5 != 4`)?
+   - **4.01** In your **Compact Algorithm**, `OTHERWISE party with most votes wins` is aligned with `IF count equals VOTER_BASE_TOTAL`, which reads as though a winner is declared even when `count` is 1, 2, or 3—directly contradicting R5. Did you intend `OTHERWISE` to sit *inside* the `count == VOTER_BASE_TOTAL` branch (as the non-tie case)?
+   - **4.02** What should happen if `votes_recorded.txt` **already** has 4 or more valid votes when a user runs the program? Should the program close/refuse voting before accepting a 5th voter, or allow a 5th vote and simply skip the winner check (`5 != 4`)?
 5. **R7 — Tie-Breaking & Equal Epochs:**
-   - You noted in R7: *"so should we address this??"* and added *"use input order to break equal-epoch ties"* in the algorithm. In practice, standard second-level timestamps will easily match if two runs happen within the same second (e.g., during automated testing or fast sequential runs). How do you want to define the tie-breaker?
-     - If records are appended sequentially to `votes_recorded.txt`, is the **second-to-last line in the file** always the second-to-last voter, or could out-of-order epochs exist in the file?
-     - If `VOTER_BASE_TOTAL` is ever changed during testing (for example, to `0`, `1`, or `2`), what happens if a tie rule is evaluated when fewer than 2 votes exist?
+   - **5.01** You noted in R7: *"so should we address this??"* and added *"use input order to break equal-epoch ties"* in the algorithm. In practice, standard second-level timestamps will easily match if two runs happen within the same second (e.g., during automated testing or fast sequential runs). How do you want to define the tie-breaker?
+     - **5.01.01** If records are appended sequentially to `votes_recorded.txt`, is the **second-to-last line in the file** always the second-to-last voter, or could out-of-order epochs exist in the file?
+     - **5.01.02** If `VOTER_BASE_TOTAL` is ever changed during testing (for example, to `0`, `1`, or `2`), what happens if a tie rule is evaluated when fewer than 2 votes exist?
 
 ---
 
 ### B. Invalid States, Data Dictionary & Class/Function Boundaries
 6. **Missing `ID` Definition:**
-   - Your record format is `ID|date|time|epoch|name|party`, yet `ID` does not appear in the **Data Dictionary** or in the **`User`** class responsibilities. What is `ID`'s type, valid range, persistence rule, and generation algorithm (e.g., sequential record number, or something else)?
+   - **6.01** Your record format is `ID|date|time|epoch|name|party`, yet `ID` does not appear in the **Data Dictionary** or in the **`User`** class responsibilities. What is `ID`'s type, valid range, persistence rule, and generation algorithm (e.g., sequential record number, or something else)?
 7. **`User` Class Invariant & Lifecycle States:**
-   - You define the post-vote invariant for `User`, but what is the guaranteed initial state *before* `castVote()` is called (default/name constructor)?
-   - What prevents an invalid state transition if:
-     - `castVote()` is called a second time on a `User` who already voted?
-     - `recordVote()` is called on a `User` whose `alreadyVoted` flag is still `false`?
-   - When `loadUsers()` reconstructs `User` objects from `votes_recorded.txt`, how will those objects acquire their persisted `party`, `epoch`, `date`, `time`, and `alreadyVoted` state without bypassing class encapsulation or overwriting timestamps with the current time?
+   - **7.01** You define the post-vote invariant for `User`, but what is the guaranteed initial state *before* `castVote()` is called (default/name constructor)?
+   - **7.02** What prevents an invalid state transition if:
+     - **7.02.01** `castVote()` is called a second time on a `User` who already voted?
+     - **7.02.02** `recordVote()` is called on a `User` whose `alreadyVoted` flag is still `false`?
+   - **7.03** When `loadUsers()` reconstructs `User` objects from `votes_recorded.txt`, how will those objects acquire their persisted `party`, `epoch`, `date`, `time`, and `alreadyVoted` state without bypassing class encapsulation or overwriting timestamps with the current time?
 8. **Data Synchronization & Redundant File Reads:**
-   - In the compact algorithm, `loadUsers()` reads `votes_recorded.txt` into `users`, then `recordVote()` appends the new voter to the file, and then the program re-opens the file to count votes (`getTotalVotes`), while `declareWinner()` has no documented parameters.
-   - How will `declareWinner()` receive its vote data—by accepting the `users` vector via `const` reference, or by re-reading the file?
-   - If `declareWinner()` uses `users`, remember that `currentUser` was not added to `users` after `recordVote()` succeeded—leaving `users` one vote short. Conversely, if `loadUsers()` already reads and validates every record, what is the distinct purpose of `getTotalVotes()` re-reading the same file?
+   - **8.01** In the compact algorithm, `loadUsers()` reads `votes_recorded.txt` into `users`, then `recordVote()` appends the new voter to the file, and then the program re-opens the file to count votes (`getTotalVotes`), while `declareWinner()` has no documented parameters.
+   - **8.02** How will `declareWinner()` receive its vote data—by accepting the `users` vector via `const` reference, or by re-reading the file?
+   - **8.03** If `declareWinner()` uses `users`, remember that `currentUser` was not added to `users` after `recordVote()` succeeded—leaving `users` one vote short. Conversely, if `loadUsers()` already reads and validates every record, what is the distinct purpose of `getTotalVotes()` re-reading the same file?
 9. **Parameter Passing & Function Return Contracts:**
-   - Which functions will use reference parameters (`&` or `const &`) to avoid unnecessary string/vector copies and to return multiple outcomes (for example, `readLine`, `loadUsers`, `hasVoted`, `declareWinner`)?
-   - How will `loadUsers` distinguish between a **missing file** (valid empty first run) and a **malformed or unreadable file** (error)? A plain boolean return cannot separate "missing" from "unreadable" vs "malformed" unless paired with an error state or integer status code.
+   - **9.01** Which functions will use reference parameters (`&` or `const &`) to avoid unnecessary string/vector copies and to return multiple outcomes (for example, `readLine`, `loadUsers`, `hasVoted`, `declareWinner`)?
+   - **9.02** How will `loadUsers` distinguish between a **missing file** (valid empty first run) and a **malformed or unreadable file** (error)? A plain boolean return cannot separate "missing" from "unreadable" vs "malformed" unless paired with an error state or integer status code.
 
 ---
 
 ### C. File Stream & Input Boundary Cases
 10. **Missing vs. Empty vs. Unreadable File (R6):**
-    - Using standard C++ file streams (`ifstream`), opening a file that does not exist and opening an existing file without read permissions both fail the stream open check. Within our file-stream tools, how will your design distinguish an empty first run (missing file) from a permissions/read error?
-    - What should happen if `votes_recorded.txt` exists and is **0 bytes** (empty)? R6 specifies a *missing* file is an empty first run, while `getTotalVotes` groups *missing/empty* as `0`. Should a 0-byte file be treated as valid (0 votes) or an error?
-    - How should a trailing newline at the end of the file (normal) be distinguished from blank/whitespace-only lines in the middle or end of the file (potentially malformed)?
+    - **10.01** Using standard C++ file streams (`ifstream`), opening a file that does not exist and opening an existing file without read permissions both fail the stream open check. Within our file-stream tools, how will your design distinguish an empty first run (missing file) from a permissions/read error?
+    - **10.02** What should happen if `votes_recorded.txt` exists and is **0 bytes** (empty)? R6 specifies a *missing* file is an empty first run, while `getTotalVotes` groups *missing/empty* as `0`. Should a 0-byte file be treated as valid (0 votes) or an error?
+    - **10.03** How should a trailing newline at the end of the file (normal) be distinguished from blank/whitespace-only lines in the middle or end of the file (potentially malformed)?
 11. **Exact Criteria for a "Malformed Record":**
-    - Your TODO asks for a policy on malformed lines. For `ID|date|time|epoch|name|party`, which specific checks make a record valid vs. malformed?
-      - Exact number of `|` delimiters (5 delimiters / 6 fields—no missing or extra fields)?
-      - Valid `ID` format/value?
-      - Valid `date` and `time` format (non-empty, no `|`)?
-      - Valid `epoch` (digits only, non-negative `long`, within valid range)?
-      - Valid `name` (does a stored `fullName` still have to satisfy R1's 2–250 length per part and single-space separation)?
-      - Valid `party` (must it match `"Elves"` or `"Dwarves"` strictly with exact casing)?
+    - **11.01** Your TODO asks for a policy on malformed lines. For `ID|date|time|epoch|name|party`, which specific checks make a record valid vs. malformed?
+      - **11.01.01** Exact number of `|` delimiters (5 delimiters / 6 fields—no missing or extra fields)?
+      - **11.01.02** Valid `ID` format/value?
+      - **11.01.03** Valid `date` and `time` format (non-empty, no `|`)?
+      - **11.01.04** Valid `epoch` (digits only, non-negative `long`, within valid range)?
+      - **11.01.05** Valid `name` (does a stored `fullName` still have to satisfy R1's 2–250 length per part and single-space separation)?
+      - **11.01.06** Valid `party` (must it match `"Elves"` or `"Dwarves"` strictly with exact casing)?
 12. **Appending & Write Failure Boundaries (R4):**
-    - If an existing `votes_recorded.txt` does not end with a newline character (`\n`), appending a new record could join two lines together and corrupt the file. How will `recordVote()` guarantee the new record starts on its own line?
-    - How will `recordVote()` verify that the write actually succeeded before returning success (checking stream state after output/flush/close)?
+    - **12.01** If an existing `votes_recorded.txt` does not end with a newline character (`\n`), appending a new record could join two lines together and corrupt the file. How will `recordVote()` guarantee the new record starts on its own line?
+    - **12.02** How will `recordVote()` verify that the write actually succeeded before returning success (checking stream state after output/flush/close)?
 13. **Input Stream Termination (`EOF`):**
-    - What should the program display and return if standard input reaches `EOF` (e.g., Ctrl+Z / Ctrl+D or piped input ending early) during `firstName`, `lastName`, or ballot entry?
+    - **13.01** What should the program display and return if standard input reaches `EOF` (e.g., Ctrl+Z / Ctrl+D or piped input ending early) during `firstName`, `lastName`, or ballot entry?
 
 ---
 
