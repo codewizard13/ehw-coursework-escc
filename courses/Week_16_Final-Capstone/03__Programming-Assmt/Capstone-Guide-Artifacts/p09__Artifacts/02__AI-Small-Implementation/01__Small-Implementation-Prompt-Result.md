@@ -186,4 +186,4 @@ Reply with your choices for **1–4** (or simply say *"use defaults + Option A"*
 
 - - - - - -
 
-
+> - **NOTE:** Gemini's reply was to list multiple sequential "single-implementation" files and it got confusing. I'm going to try to wrangle him in by starting over again with v3 and manually entering the implementation prompt bracket info.
