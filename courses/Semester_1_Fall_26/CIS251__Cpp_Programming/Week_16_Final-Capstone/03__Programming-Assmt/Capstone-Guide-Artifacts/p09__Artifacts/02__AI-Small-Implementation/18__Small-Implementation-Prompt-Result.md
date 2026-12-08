@@ -23,7 +23,10 @@
 
 ## **#PROMPT:**
 
-> - **#NOTE:** I was doing this at night and it was unclear to me whether or not I was supposed to paste things in the brackets, or whether that was the job of the AI. I decided this was a classic case of me overcomplicating things, and concluded the AI is supposed to fill in these blanks.
+> - **#NOTE:** I was doing this at night and it was unclear to me whether or not I was supposed to paste things in the brackets, or whether that was the job of the AI. I decided this was a classic case of me overcomplicating things, and concluded the AI is supposed to fill in these blanks. But this morning I noticed the instructions at the top of p9 say "Replace all bracketed text with your own decisions", so later in the discussion I start from scratch with that approach. But, following is my true, faithful approach and thought process.
+
+> - **Attachements**: Here's the list of attachments I submitted with the prompt:
+>   - **[Blueprint (one-page, simplified)](../01__AI-Blueprint-Critique/14__Blueprint_Simplified.md)**
 
 ```md
 Act as my C++ implementation assistant in Google AI Studio. Build from my
@@ -164,3 +167,6 @@ Reply with your choices for **1–4** (or simply say *"use defaults + Option A"*
 - - - - - -
 
 ## **#MY PROMPT #3:**
+
+> - **#NOTE:** This reply clarifies the open items from Gemini's previous reply
+
