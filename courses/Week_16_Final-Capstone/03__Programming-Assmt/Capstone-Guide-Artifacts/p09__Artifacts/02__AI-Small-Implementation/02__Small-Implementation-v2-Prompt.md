@@ -6,7 +6,7 @@
 
 > [🏚️ README](../../../README.md) | [📁 Courses](../../index.md) | [📚 Vocabulary](../../Vocabulary.md) | [🗓️ Assignments Schedule](../Assignments_Schedule.md) | [🔖 Bookmark](#bookmark)
 
-# 🗳️ Generate a small C++ implementation (v2): Prompt
+# 🗳️ Generate a small C++ implementation (v2): Prompt (orig)
 
 > --- --- ---
 > - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
