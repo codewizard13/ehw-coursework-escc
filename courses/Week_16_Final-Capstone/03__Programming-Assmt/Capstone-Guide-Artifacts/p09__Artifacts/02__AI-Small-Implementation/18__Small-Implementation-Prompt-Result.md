@@ -168,5 +168,22 @@ Reply with your choices for **1–4** (or simply say *"use defaults + Option A"*
 
 ## **#MY PROMPT #3:**
 
-> - **#NOTE:** This reply clarifies the open items from Gemini's previous reply
+> - **#NOTE:** This reply clarifies the open items from Gemini's previous reply:
+
+**Answers:**
+
+- **2.01:** Yes, const unsigned int MAX_TRIES = 3
+- **2.02:** Multi-File layout
+- **2.03:** g++ -std=c++17 -Wall -Wextra -pedantic
+- **2.04.01:** For simplicity, accept ANY CASE for the admin account. The important part is how to handle admin being a single string when all other names require two strings to be valid. If firstname is lowercase("Admin") and lastname is blank, then load the read-only admin User. Remember, admin user is never logged to the voters record file.
+- **2.04.02:** Yes, acceptable.
+- **2.04.03:** NO. Timestamp format should be: 'F j, Y g:i:s a T' (works in PHP) (Note this as an an example of me rejecting an AI suggestion, to record in a new ai assistance log doc). Thus,
+  -  `dateVotedStr` format is `F j, Y`
+  -  `timeVotedStr` format is `g:i:s a T`
+  -  And no, the security log entries should begin with an event ID column `EID` starting with sequential event/incident numbering at 1 and auto-increment by 1. So, `EID|date|time|epoch|type|details`. Type should be like if it was a duplicate entry found in the file vs if a voter that already voted tries to login again vs if a blank line if found in the middle of the voter records file, etc.
+
+- **3:** Option A
+
+- - - - - -
+
 
