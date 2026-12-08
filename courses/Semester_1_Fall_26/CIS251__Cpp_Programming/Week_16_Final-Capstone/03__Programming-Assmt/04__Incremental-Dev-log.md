@@ -476,3 +476,7 @@ NEXT! - Pausing AFK temporarily
 
 ---
 
+8:52 pm
+
+- Housecleaning: remove wk 15 ref folder and add wk 15 reference links to `Links-Resources.md`
+- Add `WIP` tag to `AI-Assistance-Logs` folder to indicate these files still have unanswered questions and incomplete, and should not be submitted as finished artifacts!
