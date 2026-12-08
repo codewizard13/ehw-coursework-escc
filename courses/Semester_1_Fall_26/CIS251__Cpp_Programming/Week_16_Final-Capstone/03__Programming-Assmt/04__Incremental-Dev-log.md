@@ -424,30 +424,55 @@ NEXT! - Pausing AFK temporarily
 
 12/06/26, 4:49 pm
 
-- Added the blueprint critique prompt and its reply as separate files:
-  `06__Blueprint-Critique-Prompt.md` and `07__Blueprint-Critique-Reply.md`.
+- Added `06__Blueprint-Critique-Prompt.md`, which preserves the Google AI Studio
+  request to review the election blueprint for ambiguous rules, invalid states,
+  and missing boundary cases using only CIS 251 topics. It asks for review
+  questions and a requirements-to-tests table, not replacement design or code.
+
+- Added `07__Blueprint-Critique-Reply.md`, containing the critique's numbered
+  questions about name and ballot validation, file errors, vote thresholds,
+  tie-breaking, IDs, `User` invariants, record loading, and EOF handling, plus
+  test scenarios mapped to the blueprint rules.
 
 12/07/26, 5:09 am
 
 - Revised `07__Blueprint-Critique-Reply.md` with detailed hierarchical numbering
-  so individual critique points are easier to reference.
+  (for example, question and sub-question numbers) so the student's answers can
+  refer to specific issues. The update also makes the recommendations and
+  requirements-to-tests scenarios easier for a third party to cross-reference.
 
 5:27 am
 
-- Renamed `20__Links-Resources.md` to `zz__Links-Resources.md` to make room for
-  the new numbered critique documents without changing its contents.
+- Renamed `20__Links-Resources.md` to `zz__Links-Resources.md` so the numbered
+  critique documents can use the sequence without renaming the resource page.
+  The page's contents remain unchanged; its new name places general course
+  reference links after the assignment's numbered planning and review document artifacts.
 
 6:22 am
 
 - Added my answers to the blueprint critique in
-  `08__Blueprint-Critique-Reply-My-Answers.md`.
+  `08__Blueprint-Critique-Reply-My-Answers.md`. This records my proposed
+  decisions and requests for clarification on name rules, retries, vote
+  thresholds, tie-breaking, ID values, file integrity, error handling, and
+  cached vote data. The critique's test table is explicitly left unchanged.
 
 6:28 am
 
 - Added a second round of Gemini critique replies in
-  `09__Blueprint-Critique-Reply-Round-2.md`.
+  `09__Blueprint-Critique-Reply-Round-2.md`. The response weighs alternatives
+  and gives examples for ID assignment, error-code numbering, trimming and line
+  endings, admin diagnostics, and duplicate-record policy. It also proposes a
+  section-by-section Blueprint v2 update plan without editing project files.
 
 7:42 pm
 
 - Added a prompt for generating Blueprint v2 to
-  `10__Blueprint-Critique-Reply-My-Answers-Round-2.md`.
+  `10__Blueprint-Critique-Reply-My-Answers-Round-2.md`. The file captures my
+  approval of the round-two recommendations and Gemini's detailed, self-contained
+  Copilot prompt for creating `12__Blueprint__v2.md` only. It specifies the
+  desired rules, data dictionary, class/function contracts, and algorithm,
+  while prohibiting implementation code and deferring the test-traceability
+  table.
+
+---
+

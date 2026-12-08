@@ -301,4 +301,3 @@ Rewrite the Compact Algorithm pseudocode to match this exact execution sequence:
       - Election remains open (no winner declared).
     - `DISPLAY` thank-you-for-voting and closing message.
     - `END`.
-```
