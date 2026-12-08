@@ -419,3 +419,35 @@ NEXT! - Pausing AFK temporarily
 - Numbered the blueprint rules R1–R7 and noted the question of how to handle equal-epoch votes.
 - Added an explanation of what the data dictionary documents.
 - Updated the planned vote-record format to include `ID` as its first field.
+
+---
+
+12/06/26, 4:49 pm
+
+- Added the blueprint critique prompt and its reply as separate files:
+  `06__Blueprint-Critique-Prompt.md` and `07__Blueprint-Critique-Reply.md`.
+
+12/07/26, 5:09 am
+
+- Revised `07__Blueprint-Critique-Reply.md` with detailed hierarchical numbering
+  so individual critique points are easier to reference.
+
+5:27 am
+
+- Renamed `20__Links-Resources.md` to `zz__Links-Resources.md` to make room for
+  the new numbered critique documents without changing its contents.
+
+6:22 am
+
+- Added my answers to the blueprint critique in
+  `08__Blueprint-Critique-Reply-My-Answers.md`.
+
+6:28 am
+
+- Added a second round of Gemini critique replies in
+  `09__Blueprint-Critique-Reply-Round-2.md`.
+
+7:42 pm
+
+- Added a prompt for generating Blueprint v2 to
+  `10__Blueprint-Critique-Reply-My-Answers-Round-2.md`.
