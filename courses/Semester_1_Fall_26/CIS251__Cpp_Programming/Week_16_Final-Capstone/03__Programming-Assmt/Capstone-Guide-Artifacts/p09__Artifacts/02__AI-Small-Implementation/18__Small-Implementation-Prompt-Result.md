@@ -21,6 +21,94 @@
 
 > This is one of many deliverables based on the assignment steps from page 9 of the [AI Studio Capstone Guide PDF](../01__Getting-Started/CIS_251_AI_Studio_Capstone_Guide.pdf) (aka, "_The Object-Oriented Blueprint & C++ Problem Solver_")
 
+## **#PROMPT:**
+
+> - **#NOTE:** I was doing this at night and it was unclear to me whether or not I was supposed to paste things in the brackets, or whether that was the job of the AI. I decided this was a classic case of me overcomplicating things, and concluded the AI is supposed to fill in these blanks.
+
+```md
+Act as my C++ implementation assistant in Google AI Studio. Build from my
+approved blueprint specification (attached), not a new product idea.
+
+User/problem: [describe]. Rules and invariants: [list]. Data dictionary:
+[paste]. Classes/functions with parameters and results: [paste]. Loop and exit
+policy: [describe]. File format and failure policy: [describe]. Acceptance tests
+with my expected outputs: [paste]. Generate standard C++ console code for my
+course compiler. No web framework, runtime Gemini API, database, or paid
+service. Use only course-covered concepts. Include private state, constructors,
+focused functions, a justified reference parameter, a collection, and file
+read/write. First list ambiguities and proposed files; wait for my answers. Then
+implement incrementally. Return each filename with its code, a build command,
+and a short requirement-to-function mapping. Do not claim tests passed unless
+actually executed; label unrun tests as proposed.
+```
+
+## **REPLY #1 FROM GEMINI:**
+
+Based on your attached **`14__Blueprint_Simplified.md`** and the implementation prompt constraints, I have **not** generated any C++ code yet. Below are the ambiguities that need your confirmation (including areas where `14__Blueprint_Simplified.md` simplifies details from your earlier Blueprint v2 decisions or leaves prompt placeholders unfilled) and the proposed file layout.
+
+---
+
+## 1. Ambiguities to Clarify Before Implementation
+
+1. **`14__Blueprint_Simplified.md` vs. Full Blueprint v2 Scope:**
+   - The attached file notes *"Simplified blueprint, not the full v2 specification."* Should I implement **only** the simplified rules stated in `14__Blueprint_Simplified.md`, or include the full v2 details we established earlier (specifically: configurable `trim(" \t")` on input and `trim("\r")` on file lines, `"admin"` shortcut skipping `lastName`, `100`-series vs. `500`-series diagnostics, `ID` bounds `1` to `2 * VOTER_BASE_TOTAL`, equal-epoch `ID` tie-breaking, and newline-safe/stream-verified `recordVote()`)?
+2. **Value of `MAX_TRIES`:**
+   - `MAX_TRIES` is referenced in Rules 1 & 3 and the pseudocode, but no numeric constant value is specified in `14__Blueprint_Simplified.md`. What integer value should `MAX_TRIES` use (e.g., `3`)?
+3. **Course Compiler, OS, & C++ Standard:**
+   - Which compiler and C++ standard will you compile with (for example, `g++ -std=c++17` on MinGW/Linux/macOS, or Visual Studio MSVC `cl.exe`)? This determines the exact build command and how timestamp formatting (`std::localtime` vs. `localtime_s`) is written cleanly without compiler warnings.
+4. **Single-File vs. Multi-File Submission:**
+   - Your simplified blueprint mentions `Election-Sim.cpp excluded`. Does your CIS 251 submission require a **single** `.cpp` file (`Election-Sim.cpp`), or a **multi-file** OOP structure (separate `.h` and `.cpp` files)?
+5. **Exceptions vs. Return/Status Codes (Course Scope):**
+   - Your prompt specifies *"Use only course-covered concepts"*, while earlier v2 notes included throwing exceptions for `admin` (`500`-series). Have `try`/`catch` and standard exceptions (`std::runtime_error`) been covered in your course, or should I handle `admin` vs. voter errors purely using status codes/`enum class` + `SystemMessage` lookup without `throw`/`catch`?
+6. **`admin` Mode Exact Behavior:**
+   - Is `"admin"` matched case-sensitively (`"admin"`) or case-insensitively?
+   - When `"admin"` is entered on a **healthy** file (0–4 votes), should it display the formatted file contents plus vote totals/winner status if `users.size() == 4`, then exit?
+   - When `"admin"` is entered on a **malformed or overflowed (`>= 5`)** file, should it display the detailed `500`-series error message *and* the raw file contents read-only?
+7. **`ID`, Date/Time Format, & `security_log.txt` Format:**
+   - Should `ID` start at `1` for the first recorded vote (`1, 2, 3, 4`, with `0` reserved for an unsaved `User` in memory)?
+   - Are `dateVotedStr` (`YYYY-MM-DD`), `timeVotedStr` (`HH:MM:SS`), and `voteEpoch` (`time(nullptr)`) generated using local system time?
+   - What exact format do you want for lines written to `security_log.txt` (e.g., `date|time|epoch|reason`)?
+   - Should interactive duplicate attempts by a normal voter (Rule 2 on a clean file) or premature `EOF` be logged to `security_log.txt`, or only file-integrity/tampering/overflow issues (`>= 5` votes, malformed lines, in-file duplicates, wrong `party` casing)?
+8. **Exact Error Messages & Acceptance Test Expectations:**
+   - You left `[paste]` placeholders for the data dictionary, classes/functions, and acceptance tests, and the two **Hand predictions** lines in `14__Blueprint_Simplified.md` are blank (`____________`). Do you want me to supply exact wording for the `100`-series / `500`-series `SystemMessage` dictionary and a **proposed** set of console acceptance tests (clearly labeled as unrun/proposed), or do you have specific expected output strings you want matched verbatim?
+
+---
+
+## 2. Proposed File Architecture
+
+Depending on your answer to **#4**, here are the two clean C++ file layouts I propose:
+
+### Option A — Multi-File OOP Layout *(Recommended if multiple files are allowed)*
+- **`User.h` & `User.cpp`**
+  - `User` class with private state (`id`, `fullName`, `party`, `alreadyVoted`, `voteEpoch`, `dateVotedStr`, `timeVotedStr`), pre-vote default constructor, loader constructor (for restoring persisted records), `castVote(char)`, `recordVote(const std::string& filename, unsigned int nextId)`, and `const` getters.
+- **`SystemMessage.h` & `SystemMessage.cpp`**
+  - Scoped `enum class MessageAudience` (`Voter`, `Admin`), `SystemMessage` class (`code`, `audience`, `text`), centralized `buildSystemMessages()` collection (`100`-series & `500`-series), and lookup helper.
+- **`ElectionHelpers.h` & `ElectionHelpers.cpp`**
+  - Shared constants (`MIN_NAME_PART_LENGTH`, `MAX_FIRST_NAME_LENGTH`, `MAX_LAST_NAME_LENGTH`, `MAX_FULL_NAME_LENGTH`, `VOTER_BASE_TOTAL`, `MAX_TRIES`, `VOTES_RECORD_FILENAME`, `SECURITY_LOG_FILENAME`).
+  - Focused functions with explicit reference semantics: `trim`, `readLine`, `isValidNamePart`, `isValidFullName`, `loadVoteRecordsFile`, `hasVoted`, `declareWinner`, `logSecurityEvent`, and `displayAdminFileView`.
+- **`Election-Sim.cpp` (or `main.cpp`)**
+  - Program entry point coordinating the voter/`admin` flow, `MAX_TRIES` input loops, single-load `vector<User> users` cache, ballot recording, and election results display.
+
+### Option B — Single-File Layout *(If your course requires one `.cpp` file)*
+- **`Election-Sim.cpp`**
+  - Contains all constants, `MessageAudience`, `SystemMessage`, `User`, helper functions, and `main()` cleanly organized into top-to-bottom sections in one file.
+
+---
+
+I am waiting for your answers to items **1–8** (and your choice of **Option A** or **Option B**) before starting incremental implementation.
+
+- - - - - - 
+
+## **#MY PROMPT #2:**
+
+```md
+I'm attaching the full Blueprint v2 spec for reference and clarity. It should
+clear up some questions.
+```
+
+## **#REPLY #2 FROM GEMINI:**
+
+
 Thank you—`12__Blueprint__v2.md` resolves most of the earlier questions. Before I begin incremental C++ implementation, here is what `Blueprint v2` confirmed, the **four small details still open**, and the updated **proposed file layout** aligned to v2.
 
 ---
@@ -72,3 +160,7 @@ Thank you—`12__Blueprint__v2.md` resolves most of the earlier questions. Befor
 ---
 
 Reply with your choices for **1–4** (or simply say *"use defaults + Option A"* or *"use defaults + Option B"*), and I will begin incremental implementation starting with the core data/message classes.
+
+- - - - - -
+
+## **#MY PROMPT #3:**
