@@ -484,3 +484,19 @@ NEXT! - Pausing AFK temporarily
 
 - Housecleaning: remove wk 15 ref folder and add wk 15 reference links to `Links-Resources.md`
 - Add `WIP` tag to `AI-Assistance-Logs` folder to indicate these files still have unanswered questions and incomplete, and should not be submitted as finished artifacts!
+
+---
+
+[OTHER DETAILS MISSING HERE]
+
+---
+
+12/08/26, 12:06 pm
+
+- #GOTCHA: `git add`/`git commit` failed with "Filename too long" #ERROR for
+  `courses/Semester_1_Fall_26/CIS251__Cpp_Programming/Week_16_Final-Capstone/
+  03__Programming-Assmt/Capstone-Guide-Artifacts/p09__Artifacts/
+  01__AI-Blueprint-Critique/10__Blueprint-Critique-Reply-My-Answers-Round-2.md`
+- **#FIX:** moved the repo two folders up (`courses`) to shorten the path.
+- Then moved the blueprint critique files from the blueprint artifacts
+  folder into the blueprint critique artifacts folder.
