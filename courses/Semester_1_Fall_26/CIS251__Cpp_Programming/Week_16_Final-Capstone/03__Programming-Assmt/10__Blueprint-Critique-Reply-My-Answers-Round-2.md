@@ -58,7 +58,44 @@ Given the following folder tree, use the below prompt to generate a revised vers
 
 FOLDER TREE:
 
-[LEAVE THIS PLACEHOLDER!]
+```sh
+FS ...CIS251__Cpp_Programming\Week_16_Final-Capstone> 
+Folder PATH listing for volume OS
+Volume serial number is 4832-7B9C
+C:.
+│   Shortcut - EH_TMPL_Assmt-ZIP-File-Naming-Conventions_01.md.lnk
+│   Shortcut - Notes_Cisco_Netacad_Cpp.lnk
+│   
+├───00__wk-15-ref
+│       00__Instructions.md
+│       05__Design-and-Planning-orig.md
+│       08__AI-Assistance-Log.md
+│       12__Optional-Features-Roadmap.md
+│       15__Design-and-Planning-WIP.md
+│       
+├───01__Getting-Started
+│       02__Logic-Problem-Solving-Capstone-Guide.md
+│       03__Final-Project-Checklist.md
+│       CIS_251_AI_Studio_Capstone_Guide.pdf
+│       _purpose.txt
+│       
+└───03__Programming-Assmt
+        02__Algorithmic-Blueprint-UNAB.md
+        03__Class-Func-Plan.md
+        04__Incremental-Dev-log.md
+        05__Blueprint__v1.md
+        06__Blueprint-Critique-Prompt.md
+        07__Blueprint-Critique-Reply.md
+        08__Blueprint-Critique-Reply-My-Answers.md
+        09__Blueprint-Critique-Reply-Round-2.md
+        100__Election-Sim.cpp
+        100__Election-Sim.exe
+        10__Blueprint-Critique-Reply-My-Answers-Round-2.md
+        Blueprint-Misalignment-Report_v01.md
+        Blueprint-Misalignment-Report_v01.md.pdf
+        junk.md
+        zz__Links-Resources.md
+```
 
 BLUEPRINT UPDATE PROMPT:
 
