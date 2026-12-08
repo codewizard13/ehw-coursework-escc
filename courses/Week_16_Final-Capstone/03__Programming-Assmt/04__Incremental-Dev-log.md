@@ -500,3 +500,8 @@ NEXT! - Pausing AFK temporarily
 - **#FIX:** moved the repo two folders up (`courses`) to shorten the path.
 - Then moved the blueprint critique files from the blueprint artifacts
   folder into the blueprint critique artifacts folder.
+
+
+3:10 pm 
+
+- **OBSERVATION:** AI caught way more issues than I did! It suggested many things, but I think it made improved architecture and helped give me options for strategies to choose from. For example, Gemini suggested a multi-file approach. Honestly, I know the definition of a header file, but I've not used them much in this class. But for organization purposes, I thought separate cpp and .h files was a better approach. Also, AI got rid of a lot of the superfluous console decoration I had in my unabridged blueprint in the output examples section. Also, Gemini suggested way more guard clauses and situations than I had originally considered. I thought I covered almost everything -- I wasn't even close.
