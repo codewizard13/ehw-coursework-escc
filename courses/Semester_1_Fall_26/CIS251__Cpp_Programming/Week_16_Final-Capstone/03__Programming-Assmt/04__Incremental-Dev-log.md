@@ -448,6 +448,10 @@ NEXT! - Pausing AFK temporarily
   The page's contents remain unchanged; its new name places general course
   reference links after the assignment's numbered planning and review document artifacts.
 
+6:02 am
+
+- Refactored and pruned project folder for better streamlined organization and no fluff
+
 6:22 am
 
 - Added my answers to the blueprint critique in
