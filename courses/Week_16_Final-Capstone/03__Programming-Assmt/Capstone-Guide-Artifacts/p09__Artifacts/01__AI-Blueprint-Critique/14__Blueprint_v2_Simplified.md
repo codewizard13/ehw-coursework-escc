@@ -1,4 +1,4 @@
-# Blueprint: Simple Election Simulator
+# Blueprint: Simple Election Simulator (v2)
 
 **CIS 251 | C++ PROGRAMMING | 08**
 
