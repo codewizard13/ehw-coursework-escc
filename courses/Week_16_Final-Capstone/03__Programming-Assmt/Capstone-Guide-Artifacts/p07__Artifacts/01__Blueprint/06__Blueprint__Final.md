@@ -16,8 +16,9 @@
 ## Problem and Rules
 
 This console program records votes for **Elves** or **Dwarves**, prevents a
-person from voting more than once, and closes when four valid votes are
-recorded. Each run handles one voter; saved votes accumulate across runs.
+person from voting more than once, and closes when the recorded vote count
+reaches `VOTER_BASE_TOTAL` (currently 4). Each run handles one voter; saved
+votes accumulate across runs.
 
 1. **Validate voter input.** Trim spaces and tabs. A first name must be 2–20
    characters, a last name 2–40, and their joined full name no more than 61.
@@ -32,21 +33,22 @@ recorded. Each run handles one voter; saved votes accumulate across runs.
    `A`/`a` for Elves or `B`/`b` for Dwarves. Allow three attempts.
 4. **Validate saved votes.** A missing or empty `votes_recorded.txt` means no
    votes. Each nonempty record must have six nonempty pipe-separated fields,
-   sequential IDs from 1 through 4, a nonnegative numeric epoch, an exact
-   `Elves` or `Dwarves` party, and a name not already in the file. Blank lines,
-   more than four records, or invalid records stop voter processing and are
-   logged. The loader checks stored dates, times, and name format only for
-   nonempty fields; it does not revalidate their full formats.
+   sequential IDs from 1 through `VOTER_BASE_TOTAL`, a nonnegative numeric
+   epoch, an exact `Elves` or `Dwarves` party, and a name not already in the
+   file. Blank lines, more than `VOTER_BASE_TOTAL` records, or invalid records
+   stop voter processing and are logged. The loader checks stored dates, times,
+   and name format only for nonempty fields; it does not revalidate their full
+   formats.
 5. **Save before counting.** Append `ID|date|time|epoch|fullName|party` to the
    vote file. The date uses `Month d, yyyy` and time uses local 12-hour
    `h:mm:ss am/pm` text, without a timezone label. Ensure a preceding newline
    when needed and verify the write, flush, and close. Add the vote to the
    in-memory collection only after the save succeeds. Security events use
    `EID|date|time|epoch|type|details`.
-6. **Close and report.** At four valid votes, show the tally and majority
-   winner. On a tie, the code attempts to select the second-to-last vote by
-   epoch and ID; **`Main.cpp` identifies this tie-breaker as nonfunctional, so
-   its result is not verified.**
+6. **Close and report.** When the valid vote count reaches `VOTER_BASE_TOTAL`,
+   show the tally and majority winner. On a tie, the code attempts to select
+   the second-to-last vote by epoch and ID; **`Main.cpp` identifies this
+   tie-breaker as nonfunctional.**
 
 ## Data and Program Flow
 
@@ -61,10 +63,8 @@ defines limits and filenames. The build uses `Main.cpp`, `User.cpp`,
 **Flow:** Display welcome → check for admin or collect and validate names →
 load and validate votes → stop on file error, closed election, or duplicate →
 collect a valid ballot → save and verify the record → update the in-memory
-`vector<User>` → report the recorded vote and, at four votes, the tally and
-winner. Admin skips voting and displays the vote and security files without
-writing to them.
+`vector<User>` → report the recorded vote and, when the total reaches
+`VOTER_BASE_TOTAL`, the tally and winner. Admin skips voting and displays the
+vote and security files without writing to them.
 
-> Prepared from Blueprint v3 and the compile-milestone source. Review the
-> implementation and wording before submitting as your final student-authored
-> blueprint.
+> Prepared from Blueprint v3 and aligned to the final compile-milestone source.
