@@ -288,7 +288,7 @@ input through `std::string&`; `loadVoteRecordsFile()` fills
 `const std::vector<User>&`. Runtime test outcomes belong in the test evidence,
 not in the source-presence status above.
 
-## 🔄 Compact Algorithm
+## 🔄 Detailed Algorithm
 
 ```text
 INITIALIZE systemMessages = buildSystemMessages()
