@@ -13,7 +13,7 @@
 > - **Assignment:** Week 16 — Capstone: The Object-Oriented Logic & Architecture Challenge
 > - **Author:** Eric L. Hepperle
 > - **Program:** FINAL-CAPSTONE: Simple Election Simulator
-> - **Blueprint date:** 2026-12-08
+> - **Blueprint date:** 2026-12-08, 9:30 pm
 > - **Implementation source of truth:** `p09__Artifacts/03__AI-Compile-Milestone`
 > - **Target Build:** Multi-file C++17 (`g++ -std=c++17 -Wall -Wextra -pedantic`)
 > --- --- ---
