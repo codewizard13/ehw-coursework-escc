@@ -59,8 +59,8 @@ EXIT
 
 ## A Real Design Trade-off
 
-Option A rescans the file; Option B loads once into `users`. Choose B: it reduces disk passes and aligns IDs, duplicates, and tally. Risk: cache/file drift; update cache only after verified save. Test duplicates and failed writes.
+Option A rescans the file; Option B loads once into `users`. I chose B: it reduces disk passes (better performance) and aligns IDs, duplicates, and tally. **Risk:** cache/file drift; update cache only after verified save. Test duplicates and failed writes.
 
 **Hand predictions (complete by hand before testing):**
-- Ordinary first voter with no file: `________________`
-- Boundary/failure (ballot `AB` or failed write): `________________`
+- **Ordinary first voter with no file:** Missing file loads empty; Jane Doe chooses A, so the verified record is `1|<date>|<time>|<epoch>|Jane Doe|Elves`. The cache becomes 1; below threshold 4, the election stays open.
+- **Boundary/failure (ballot `AB` or failed write):** With an empty file, `AB` on all 3 ballot attempts is rejected. Message 107 (invalid ballot choice) follows each attempt, then message 150 (max ballot attempts reached); no vote or security record is written, and the cache stays empty.
