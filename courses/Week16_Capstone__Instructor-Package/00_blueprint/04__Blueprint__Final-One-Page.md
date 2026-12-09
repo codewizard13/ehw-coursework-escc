@@ -1,6 +1,11 @@
 # Blueprint: Simple Election Simulator (Final One-Page)
 
-**Source of truth:** `03__Blueprint__Final.md`; behavior from the compile milestone.
+**CIS 251 | C++ PROGRAMMING | Week 16**
+
+> **Final one-page summary, not the full specification.** Source: `03__Blueprint__Final.md` and the compile-milestone files.
+> Author: Eric L. Hepperle | CIS-251, Week 16 | 2026-12-08
+
+> **Change note:** Compared with [Blueprint v1](01__Blueprint__v1.md), this version aligns the rules and workflow with the compile-milestone source: it updates name limits and retries, adds the implemented admin and file-validation/persistence behavior, and marks the tie-break as nonfunctional and unverified.
 
 ## Problem Statement
 
@@ -27,7 +32,10 @@ These three rows group the core rules to fit this one-page version: identity val
 | `users` | `std::vector<User>` | One-load cache for duplicate/count/results; memory only. |
 | Vote / security records | `ID|date|time|epoch|name|party`; `EID|date|time|epoch|type|details` | Persistent vote and incident files. |
 
-Invariant: `alreadyVoted` implies a valid party and timestamps; `User::castVote()` establishes it. `recordVote()` assigns ID only after verified close. `main()` coordinates; `ElectionUtils` validates/loads/searches/logs/reports; `SystemMessage` centralizes messages. Modules: `Constants.h`, `SystemMessage.*`, `User.*`, `ElectionUtils.*`, `Main.cpp`. Timestamps: `Month d, yyyy`; local `h:mm:ss am/pm`, no timezone.
+- **User (`class`):** Invariant: `alreadyVoted` implies a valid party and timestamps; `User::castVote()` establishes it. `recordVote()` assigns ID only after verified close.
+- **Collection & dictionary:** `std::vector<User> users` is the one-load cache; `SystemMessage` centralizes messages.
+- **Multi-file layout & references:** `main()` coordinates; `ElectionUtils` validates, loads, searches, logs, and reports. Files: `Constants.h`, `SystemMessage.*`, `User.*`, `ElectionUtils.*`, `Main.cpp`.
+- **Timestamp format:** `Month d, yyyy`; local `h:mm:ss am/pm`, without timezone.
 
 ## Loop and Exit Policy
 
@@ -59,8 +67,12 @@ EXIT
 
 ## A Real Design Trade-off
 
-Option A rescans the file; Option B loads once into `users`. I chose B: it reduces disk passes (better performance) and aligns IDs, duplicates, and tally. **Risk:** cache/file drift; update cache only after verified save. Test duplicates and failed writes.
+Option A rescans the file; Option B loads once into `users`. The final blueprint chooses B: it reduces disk passes and aligns IDs, duplicates, and tally. **Risk:** cache/file drift; update cache only after verified save. Test duplicates and failed writes.
 
 **Hand predictions (complete by hand before testing):**
 - **Ordinary first voter with no file:** Missing file loads empty; Jane Doe chooses A, so the verified record is `1|<date>|<time>|<epoch>|Jane Doe|Elves`. The cache becomes 1; below threshold 4, the election stays open.
 - **Boundary/failure (ballot `AB` or failed write):** With an empty file, `AB` on all 3 ballot attempts is rejected. Message 107 (invalid ballot choice) follows each attempt, then message 150 (max ballot attempts reached); no vote or security record is written, and the cache stays empty.
+
+***
+
+*CIS 251 | Design it. Direct AI. Verify it. Explain it.*
