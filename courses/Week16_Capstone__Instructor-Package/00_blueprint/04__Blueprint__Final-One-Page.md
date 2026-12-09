@@ -32,6 +32,8 @@ These three rows group the core rules to fit this one-page version: identity val
 | `users` | `std::vector<User>` | One-load cache for duplicate/count/results; memory only. |
 | Vote / security records | `ID\|date\|time\|epoch\|name\|party`; `EID\|date\|time\|epoch\|type\|details` | Persistent vote and incident files. |
 
+---
+
 - **User (`class`):** Invariant: `alreadyVoted` implies a valid party and timestamps; `User::castVote()` establishes it. `recordVote()` assigns ID only after verified close.
 - **Collection & dictionary:** `std::vector<User> users` is the one-load cache; `SystemMessage` centralizes messages.
 - **Multi-file layout & references:** `main()` coordinates; `ElectionUtils` validates, loads, searches, logs, and reports. Files: `Constants.h`, `SystemMessage.*`, `User.*`, `ElectionUtils.*`, `Main.cpp`.
