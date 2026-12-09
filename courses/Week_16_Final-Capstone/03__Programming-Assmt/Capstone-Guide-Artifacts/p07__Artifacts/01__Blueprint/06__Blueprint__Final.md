@@ -6,65 +6,270 @@
 
 > [🏚️ README](../../../README.md) | [📁 Courses](../../index.md) | [📚 Vocabulary](../../Vocabulary.md) | [🗓️ Assignments Schedule](../Assignments_Schedule.md) | [🔖 Bookmark](#bookmark)
 
-# Algorithmic Blueprint Final: Simple Election Simulator
+# 🗳️ Algorithmic Blueprint Final: Simple Election Simulator
 
-> **Course:** CIS-251 — C++ Programming | Week 16 | Fall 2026  
-> **Author:** Eric L. Hepperle  
-> **Blueprint date:** 2026-12-08  
-> **Implementation basis:** `p09__Artifacts/03__AI-Compile-Milestone`
+> --- --- ---
+> - **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
+> - **Assignment:** Week 16 — Capstone: The Object-Oriented Logic & Architecture Challenge
+> - **Author:** Eric L. Hepperle
+> - **Program:** FINAL-CAPSTONE: Simple Election Simulator
+> - **Blueprint date:** 2026-12-08
+> - **Implementation source of truth:** `p09__Artifacts/03__AI-Compile-Milestone`
+> - **Target Build:** Multi-file C++17 (`g++ -std=c++17 -Wall -Wextra -pedantic`)
+> --- --- ---
 
-## Problem and Rules
+## 🎯 Problem Statement
 
-This console program records votes for **Elves** or **Dwarves**, prevents a
-person from voting more than once, and closes when the recorded vote count
-reaches `VOTER_BASE_TOTAL` (currently 4). Each run handles one voter; saved
-votes accumulate across runs.
+This project models a console election in which each program run processes one voter who chooses between `"Elves"` and `"Dwarves"`. The program trims voter input, validates the names and ballot, and allows a `MAX_TRIES` (`3`) retry loop for voter name parts and ballot choices. During normal operation it loads and validates `votes_recorded.txt` once into an in-memory `vector<User>` and uses that cache for case-insensitive duplicate-vote prevention, vote counting, sequential `ID` tracking, and winner calculation. A vote is appended only after a newline-safe write is verified; the cache changes only after the save succeeds.
 
-1. **Validate voter input.** Trim spaces and tabs. A first name must be 2–20
-   characters, a last name 2–40, and their joined full name no more than 61.
-   Name parts accept alphabetic characters and at most one hyphen that is
-   neither first nor last. Allow three attempts per name part. A trimmed,
-   case-insensitive `admin` at the first-name prompt opens the read-only view.
-   End-of-input at a prompt exits without recording a partial vote.
-2. **Prevent duplicate votes.** After loading existing records, compare full
-   names without regard to case. A duplicate is rejected and logged to
-   `security_log.txt`; if logging fails, report that failure and stop.
-3. **Validate the ballot.** Trim spaces and tabs; accept exactly one character:
-   `A`/`a` for Elves or `B`/`b` for Dwarves. Allow three attempts.
-4. **Validate saved votes.** A missing or empty `votes_recorded.txt` means no
-   votes. Each nonempty record must have six nonempty pipe-separated fields,
-   sequential IDs from 1 through `VOTER_BASE_TOTAL`, a nonnegative numeric
-   epoch, an exact `Elves` or `Dwarves` party, and a name not already in the
-   file. Blank lines, more than `VOTER_BASE_TOTAL` records, or invalid records
-   stop voter processing and are logged. The loader checks stored dates, times,
-   and name format only for nonempty fields; it does not revalidate their full
-   formats.
-5. **Save before counting.** Append `ID|date|time|epoch|fullName|party` to the
-   vote file. The date uses `Month d, yyyy` and time uses local 12-hour
-   `h:mm:ss am/pm` text, without a timezone label. Ensure a preceding newline
-   when needed and verify the write, flush, and close. Add the vote to the
-   in-memory collection only after the save succeeds. Security events use
-   `EID|date|time|epoch|type|details`.
-6. **Close and report.** When the valid vote count reaches `VOTER_BASE_TOTAL`,
-   show the tally and majority winner. On a tie, the code attempts to select
-   the second-to-last vote by epoch and ID; **`Main.cpp` identifies this
-   tie-breaker as nonfunctional.**
+The election closes when the recorded vote count reaches `VOTER_BASE_TOTAL` (currently `4`). The program reports the tally and a majority winner. `ElectionUtils.cpp` contains an attempted second-to-last-voter tie-breaker, but `Main.cpp` explicitly documents the tie-break feature as nonfunctional; its result is a known, unverified issue. Timestamps use a full month name and day/year for the date and local 12-hour time with seconds and `am`/`pm`; the compile-milestone code does not add a timezone abbreviation. File-integrity errors, vote-base overflows, write failures, and interactive duplicate attempts may be logged with sequential `EID` numbers to `security_log.txt`. Errors and status messages are retrieved from a centralized `SystemMessage` table. Any-case `"admin"` at the first-name prompt enters a read-only diagnostic view of the vote and security files. The project uses the compile-milestone multi-file C++17 layout described below.
 
-## Data and Program Flow
+## ⚖️ Rules and Decisions
 
-`User` encapsulates voter identity, party, vote state, ID, and timestamp.
-`SystemMessage` centralizes voter and admin messages; `MalformedFileException`
-reports file-validation errors. `ElectionUtils` supplies input/name helpers,
-file loading, duplicate search, event logging, winner reporting, and the
-read-only admin view. `Main.cpp` coordinates the workflow; `Constants.h`
-defines limits and filenames. The build uses `Main.cpp`, `User.cpp`,
-`ElectionUtils.cpp`, and `SystemMessage.cpp`.
+| ID | Rule | Valid example | Invalid example / outcome |
+|---|---|---|---|
+| R1 | Prompt for `firstName` and `lastName` separately and trim `" \t"`. The first part is 2–20 characters, the last 2–40, and joined `fullName` is at most `MAX_FULL_NAME_LENGTH` (`61`). `isValidNamePart()` uses `std::isalpha()` and permits at most one internal hyphen. Retry invalid parts up to `MAX_TRIES` (`3`); stop when exhausted. | `Jane`, `Doe`; surrounding spaces/tabs are removed before validation; `Mary-Jane` is valid. | `J`, `Mary Jane`, `O'Neil`, digits, `-Jane`, `Jane-`, or `Ann--Marie`; retry up to 3 times, then stop |
+| R2 | Compare `fullName` case-insensitively against cached `users`. An interactive duplicate logs `DUPLICATE_VOTE_ATTEMPT`, displays message `105`, and stops before the ballot or vote-file write. If logging fails, display `157`. Duplicate names inside the vote file are malformed-file errors (`DUPLICATE_IN_FILE`, `503`). | `jANE dOE` is blocked and logged if `Jane Doe` is cached. | A file duplicate is an integrity error, not an interactive duplicate. |
+| R3 | Trim ballot input with `trim(choice, " \t")`; exactly one character is required: `A`/`a` selects `"Elves"` and `B`/`b` selects `"Dwarves"`. Retry invalid, empty, or multi-character input up to `MAX_TRIES` (`3`); then message `150` ends the run. | `" a "` selects `"Elves"`. | `C`, empty input, or `AB`; retry up to 3 times, then stop without recording. |
+| R4 | Count a vote only if `recordVote()` succeeds. Ensure a leading newline when appending to a non-empty file whose last byte is not `'\n'`; terminate each record with `'\n'`; verify stream state after writing, `flush()`, and `close()`. Add `currentVoter` to cached `users` only after verified success. On failure, log `WRITE_FAILURE`; display `156` if logging succeeds, `157` if logging also fails. | Verified append followed by in-memory cache append. | Failed write: do not count, cache, or declare a winner. |
+| R5 | The closing threshold is `VOTER_BASE_TOTAL` (currently `4`). At startup, exactly that many valid records means the election is already closed: display results without a security event. After a successful vote, reaching the threshold triggers the tally/winner path. More than the threshold is rejected during loading as `VOTER_BASE_OVERFLOW` (`505`); regular voter flow logs the error and displays `155`, or `157` if logging fails. | A file with exactly `VOTER_BASE_TOTAL` records closes without prompting for a ballot. | A file with `VOTER_BASE_TOTAL + 1` records is overflow; fewer than the threshold after a successful vote leaves the election open. |
+| R6 | A missing (`ENOENT`) or zero-byte vote file is a valid empty first run. Unreadable files throw code `500`; malformed records use codes `501`–`505`. Strip one trailing `'\r'` from each line; blank/whitespace-only lines are malformed. Each record must satisfy the actual six-field, ID, epoch, party, duplicate, and non-empty-field checks below. | Missing file loads zero records; CRLF line ending is normalized. | Blank line, invalid field, wrong field count, non-sequential ID, or suspect party casing stops normal voter processing. |
+| R7 | On a tie, `declareWinner()` attempts to select the second-to-last voter chronologically by `(voteEpoch, ID)` and checks `users.size() >= 2`. **`Main.cpp` marks the tie-breaker as nonfunctional. Its result is unresolved and must not be reported as verified.** | The intended rule is that the earlier of the final two ballots wins the tie. | Do not claim a tie test passed based only on the expected outcome in the test table. |
+| R8 | A trimmed first-name entry whose lowercase form is `"admin"` immediately calls `displayAdminFileView()`: skip last name and ballot; consume no voter slot; do not write either file. The view attempts to validate vote data, catches and displays any `MalformedFileException`, and then prints the raw vote and security files. This admin path does not log the error. | `"Admin"`, `"ADMIN"`, or `"aDmIn"` at first-name prompt displays the read-only view. | Admin mode must never cast a vote or alter `votes_recorded.txt` or `security_log.txt`. |
+| R9 | If `readLine()` encounters EOF at first name, last name, or ballot, display message `158` and exit without a partial vote. Admin is detected at the first-name prompt and skips later voter prompts. | EOF is handled and the program exits cleanly. | Treating EOF as an empty name or ballot and continuing. |
 
-**Flow:** Display welcome → check for admin or collect and validate names →
-load and validate votes → stop on file error, closed election, or duplicate →
-collect a valid ballot → save and verify the record → update the in-memory
-`vector<User>` → report the recorded vote and, when the total reaches
-`VOTER_BASE_TOTAL`, the tally and winner. Admin skips voting and displays the
-vote and security files without writing to them.
+### Policy Notes
 
-> Prepared from Blueprint v3 and aligned to the final compile-milestone source.
+- **Trimming and name validation:** Apply `trim(text, " \t")` before
+  validating each entered name and ballot choice. `isValidNamePart()` uses
+  `std::isalpha()` on an `unsigned char` and permits a single hyphen only when
+  it is neither first nor last. This is not a strict ASCII-only `A–Z`/`a–z`
+  test; alphabetic behavior follows the active C locale. Part bounds are
+  `2–20` for first name and `2–40` for last name, and the joined full-name
+  limit is `MAX_FULL_NAME_LENGTH` (`61`).
+- **Timestamp format in the compile milestone:**
+  - `dateVotedStr` is formatted as a full English month, day without a leading
+    zero, comma and space, then a four-digit year; for example,
+    `"December 8, 2026"`.
+  - `timeVotedStr` is local 12-hour time with two-digit minutes and seconds
+    and lowercase `am`/`pm`; for example, `"12:25:00 pm"`. The code does not
+    append a timezone abbreviation.
+  - `User::formatTimestamp(epoch, outDate, outTime)` formats vote timestamps
+    and is also used for security-log events. If `std::localtime()` returns
+    `nullptr`, it uses `"January 1, 1970"` and `"12:00:00 am"`.
+- **Vote record format (`votes_recorded.txt`):** Each persisted vote is one
+  pipe-delimited line in the exact order `ID|date|time|epoch|name|party`.
+  There must be exactly five `|` characters and six non-empty fields. Every
+  written line ends in `'\n'`.
+- **Malformed record criteria actually checked by `isMalformedFile()`:**
+  - `ID`: digits only, parsed as an `unsigned int`, equal to the expected
+    sequential ID starting at `1`, and no greater than `VOTER_BASE_TOTAL`.
+    `0` is reserved for an unsaved in-memory `User`.
+  - `date` and `time`: non-empty fields. Their full formats are not validated.
+  - `epoch`: digits only and within the non-negative `long` range.
+  - `name`: non-empty; the loader rejects case-insensitive duplicate names,
+    but does not validate the loaded first/last-name grammar or joined-name
+    length.
+  - `party`: must exactly match `"Elves"` or `"Dwarves"`. Other values,
+    including casing variants such as `"ELVES"`, `"elves"`, `"eLves"`, and
+    `"dwarves"`, are reported as `SUSPECT_PARTY_CASING` (`504`).
+- **Line endings and empty lines:** `loadVoteRecordsFile()` removes one
+  trailing `'\r'` from each line, so Windows `\r\n` does not contaminate the
+  final field. A normal trailing `'\n'` at EOF is handled by `getline()`. A
+  blank or whitespace-only line is flagged as `BLANK_LINE` (`501`).
+- **Security log format (`security_log.txt`):** Each event is appended as
+  `EID|date|time|epoch|type|details`. `EID` is set to one greater than the
+  largest parseable ID found by scanning the existing log; blank lines and
+  nonnumeric IDs are skipped. `date`, `time`, and `epoch` use the timestamp
+  format described above. Incident types actually produced include
+  `UNREADABLE_VOTES_FILE`, `BLANK_LINE`, `WRONG_FIELD_COUNT`, `EMPTY_FIELD`,
+  `INVALID_ID`, `INVALID_EPOCH`, `DUPLICATE_IN_FILE`,
+  `SUSPECT_PARTY_CASING`, `VOTER_BASE_OVERFLOW`,
+  `DUPLICATE_VOTE_ATTEMPT`, and `WRITE_FAILURE`. The implementation does
+  **not** sanitize `|`, `'\n'`, or `'\r'` from `details`.
+- **File state and role handling:** Missing and zero-byte vote files both
+  mean zero valid records. An unreadable or malformed vote file throws
+  `MalformedFileException`. In ordinary voter flow, `Main.cpp` tries to log
+  the error, then displays message `155`; if event logging fails, it displays
+  `157`. Admin mode displays diagnostics and raw file contents without writing
+  an event. `displayAdminFileView()` catches the load exception, displays its
+  code/message, then shows the vote and security files read-only.
+- **Vote threshold:** Use `VOTER_BASE_TOTAL` rather than hard-coding the
+  current numeric value. In the compile milestone, `VOTER_BASE_TOTAL` is
+  currently `4`; more than that many records causes `VOTER_BASE_OVERFLOW`
+  (`505`) and is logged in normal voter flow. Regular voters see message `155`
+  after a successfully logged file error, while admin sees the diagnostic
+  detail. Exactly `VOTER_BASE_TOTAL` valid records is a normal closed state:
+  no security event is written, message `152` is displayed, and winner/tally
+  reporting follows.
+- **Append safety and write verification:** Before appending to an existing
+  non-empty `votes_recorded.txt` (or `security_log.txt`), check the final
+  byte; if it is not `'\n'`, write a leading `'\n'` first. Terminate each
+  record with `'\n'`. Check stream state (`!outFile.fail()`) after writing,
+  after `flush()`, and after `close()`. Only after verified `close()` does
+  `User::recordVote()` update `id = nextId` and `main()` append `currentUser`
+  to `users`.
+- **Centralized message dictionary (`SystemMessage`):** Prompts, status
+  lines, and errors are stored in the `vector<SystemMessage>` returned by
+  `buildSystemMessages()`. Codes `100–107` cover welcome/name/ballot prompts
+  and validation; `150–159` cover ballot exhaustion, recorded vote, election
+  close, winner, voter-facing errors, EOF, and tally; `500–506` cover admin
+  diagnostics and file errors. `getSystemMessage()` looks up by integer code
+  and throws `std::out_of_range` if a code is missing.
+- **Class, enum, and compiler style:** `User`, `SystemMessage`, and
+  `MalformedFileException` are classes; `MessageAudience` is a scoped
+  `enum class` (`Voter`, `Admin`). The intended compiler flags are
+  `g++ -std=c++17 -Wall -Wextra -pedantic`; verify the actual command and
+  warnings instead of assuming the existing executable proves a clean build.
+- **Prime Directive:** Load and validate `votes_recorded.txt` once per normal
+  voter run into `users` (`vector<User>`). The compile milestone updates the
+  cache only after a verified `recordVote()` write. Admin uses a separate
+  validation attempt for diagnostics and then displays both files read-only.
+
+## 🧱 Data Dictionary and Design Choice
+
+| Name | Type | Valid range / values | Purpose | Persistent? |
+|---|---|---|---|---|
+| `MIN_NAME_PART_LENGTH` | `constexpr unsigned int` | `2` | Minimum length for trimmed `firstName` and `lastName` | No |
+| `MAX_FIRST_NAME_LENGTH` | `constexpr unsigned int` | `20` | Maximum length for trimmed `firstName` | No |
+| `MAX_LAST_NAME_LENGTH` | `constexpr unsigned int` | `40` | Maximum length for trimmed `lastName` | No |
+| `MAX_FULL_NAME_LENGTH` | `constexpr unsigned int` | `61` | Maximum length for `fullName` (`firstName + " " + lastName`) | No |
+| `VOTER_BASE_TOTAL` | `constexpr unsigned int` | Currently `4` | Configured vote total at which election closes and winner check occurs | No |
+| `MAX_TRIES` | `constexpr unsigned int` | `3` | Maximum input attempts for name parts and ballot entry | No |
+| `VOTES_RECORD_FILENAME` | `const std::string` | `"votes_recorded.txt"` | Fixed filename for persisted vote records | Fixed constant |
+| `SECURITY_LOG_FILENAME` | `const std::string` | `"security_log.txt"` | Fixed filename for security/integrity incident logging | Fixed constant |
+| `id` (`ID`) | `unsigned int` | `0` (unsaved in memory); `1` through `VOTER_BASE_TOTAL` persisted | Sequential vote record ID preserving insertion order | Yes, in vote record |
+| `eid` (`EID`) | `unsigned int` | `1` upward (auto-incrementing by `1` per incident) | Sequential event/incident ID in `security_log.txt` | Yes, in security log |
+| `firstName` | `std::string` | Trimmed (`" \t"`); `2–20` chars; alphabetic per `std::isalpha()` with at most one internal hyphen, or case-insensitive `"admin"` | Collect and validate voter first name (or admin trigger) | No |
+| `lastName` | `std::string` | Trimmed (`" \t"`); `2–40` chars; alphabetic per `std::isalpha()` with at most one internal hyphen | Collect and validate voter last name | No |
+| `fullName` | `std::string` | `firstName + " " + lastName`; max `MAX_FULL_NAME_LENGTH` (`61`) | Voter identity and case-insensitive duplicate checking | Yes, in vote record |
+| `party` | `std::string` | `""` pre-vote; strictly `"Elves"` or `"Dwarves"` after valid vote | Stores voter's selected party | Yes, in vote record |
+| `alreadyVoted` | `bool` | `false` pre-vote; `true` after `castVote()` or file load | Enforces `User` lifecycle state transitions | Derived on load |
+| `voteEpoch` | `long` | `0` before vote; non-negative Unix timestamp after vote | Supplies chronological time-order for tie-breaking | Yes, in vote record |
+| `dateVotedStr` | `std::string` | `""` before vote; `Month d, yyyy` date string (e.g., `"December 8, 2026"`) | Human-readable vote/log date | Yes, in vote/log record |
+| `timeVotedStr` | `std::string` | `""` before vote; local `h:mm:ss am/pm` string, without timezone abbreviation | Human-readable vote/log time | Yes, in vote/log record |
+| `users` | `std::vector<User>` | `0` through `VOTER_BASE_TOTAL` valid `User` records during normal operation | Single-load in-memory cache for duplicate checks, count, and winner tally | No; loaded from file |
+| `systemMessages` | `std::vector<SystemMessage>` | Centralized codes `100–107`, `150–159`, and `500–506` | Message/error lookup table with audience metadata | No |
+
+## 🏛️ Multi-File Architecture & Unit Responsibilities
+
+### Compile-Milestone File Layout
+- **`Constants.h`** — Name limits, `VOTER_BASE_TOTAL`, `MAX_TRIES`, and fixed vote/security filenames.
+- **`SystemMessage.h` / `SystemMessage.cpp`** — `MessageAudience` (`enum class`), `SystemMessage` (`class`), `MalformedFileException` (`class`), `buildSystemMessages()`, and `getSystemMessage()`.
+- **`User.h` / `User.cpp`** — `User` (`class`) with private state, new-voter and historical-record constructors, `castVote()`, `recordVote()`, `formatTimestamp()`, and const getters.
+- **`ElectionUtils.h` / `ElectionUtils.cpp`** — `trim()`, `toLowerStr()`, `readLine()`, name validation, malformed-file checking, vote loading, security-event logging, duplicate search, winner declaration, and the admin file view.
+- **`Main.cpp`** — `main()` orchestrating the one-voter workflow, retry loops, admin path, vote loading, duplicate handling, persistence, cache update, and threshold check.
+- **`election.exe`** — Compile-milestone executable; source and reproducible build instructions remain the submission evidence.
+
+Build command:
+`g++ -std=c++17 -Wall -Wextra -pedantic Main.cpp User.cpp ElectionUtils.cpp SystemMessage.cpp -o election`
+
+### Class and Function Table
+
+| Unit | Responsibility |
+|---|---|
+| `Constants.h` | Defines unsigned compile-time name limits, `VOTER_BASE_TOTAL`, `MAX_TRIES`, and fixed vote/log filenames. |
+| `SystemMessage` (`class`) & `MessageAudience` (`enum class`) | Encapsulates `code` (`int`), `audience` (`Voter` or `Admin`), and `message` (`string`). Populated once by `buildSystemMessages()` and queried via `getSystemMessage(table, code)`. |
+| `MalformedFileException` (`class`) | Inherits `std::runtime_error`; carries an integer code and incident type for voter-file validation and admin diagnostics. Unreadable vote files use code `500`; malformed-data codes include `501–505`. |
+| `User` (`class`) | Encapsulates `id`, `fullName`, `party`, `alreadyVoted`, `voteEpoch`, `dateVotedStr`, `timeVotedStr`. Pre-vote defaults: `id = 0`, `alreadyVoted = false`, `voteEpoch = 0`, empty strings. Historical loader constructor sets `alreadyVoted = true` and preserves loaded timestamps. |
+| `User::castVote(char choice)` | Rejects if `alreadyVoted` is true. Maps `A`/`a` to `"Elves"` and `B`/`b` to `"Dwarves"`, sets `alreadyVoted`, captures `voteEpoch`, and formats the date/time strings. |
+| `User::recordVote(const std::string& filename, unsigned int nextId)` | Rejects if `!alreadyVoted || nextId == 0`. Ensures a leading newline if a non-empty file lacks a trailing newline; writes `nextId|date|time|epoch|fullName|party\n`; checks stream state after write, `flush()`, and `close()`; assigns `id = nextId` only on verified success. |
+| `User::formatTimestamp(long epoch, std::string& outDate, std::string& outTime)` | Formats date as `Month d, yyyy` and time as local `h:mm:ss am/pm`, without timezone abbreviation, for vote and security records. |
+| `trim(text, charsToTrim)` / `toLowerStr(text)` / `readLine(prompt, text)` | Reusable string and safe input helpers (`readLine` returns `false` on EOF). |
+| `isValidNamePart(part, minLen, maxLen)` / `isValidFullName(first, last)` | Enforces `std::isalpha()` characters, at most one non-edge hyphen, part lengths (`2–20`, `2–40`), and joined `fullName <= MAX_FULL_NAME_LENGTH` (`61`). |
+| `loadVoteRecordsFile(filename, users)` / `isMalformedFile(...)` | Loads once and checks six fields, non-empty values, sequential IDs through `VOTER_BASE_TOTAL`, numeric epoch, exact party labels, duplicate names, blank lines, and overflow. Missing file is empty; unreadable or malformed data throws `MalformedFileException`. It does not validate loaded name grammar or full date/time formats. |
+| `logSecurityEvent(logFilename, incidentType, details)` | Scans existing `security_log.txt` for the largest parseable `EID`, ensures newline-safe append, and writes `EID|date|time|epoch|type|details\n`. Details are not sanitized by the current code. |
+| `hasVoted(users, fullName)` | Case-insensitive search across cached `const vector<User>& users`. |
+| `declareWinner(users, systemMessages)` | Uses the cached const vector, counts each party, displays the tally and a majority winner, or attempts the v3 second-to-last tie-breaker. `Main.cpp` labels tie handling nonfunctional. |
+| `displayAdminFileView(votesFilename, logFilename, systemMessages)` | Attempts to validate vote data, displays exception details if needed, and prints both files read-only. Does not log incidents. |
+| `main()` | Executes welcome, name/admin flow, single-pass vote loading, role-appropriate error handling, threshold closure, duplicate check/logging, ballot retries, verified save, cache update, and winner check. Each run handles one voter. |
+
+## 🔄 Compact Algorithm
+
+```text
+INITIALIZE systemMessages = buildSystemMessages()
+DISPLAY welcome message 100
+
+FOR attempt = 1 to MAX_TRIES (3)
+    IF readLine(message 101, rawFirst) fails
+        DISPLAY message 158 and EXIT
+    SET firstName = trim(rawFirst, " \t")
+    IF toLowerStr(firstName) == "admin"
+        CALL displayAdminFileView(vote file, security log, systemMessages)
+        EXIT
+    IF isValidNamePart(firstName, MIN_NAME_PART_LENGTH, MAX_FIRST_NAME_LENGTH)
+        ACCEPT firstName
+        BREAK name loop
+    DISPLAY message 103 (invalid name)
+END FOR
+IF firstName was not accepted
+    DISPLAY message 104 and EXIT
+
+FOR attempt = 1 to MAX_TRIES (3)
+    IF readLine(message 102, rawLast) fails
+        DISPLAY message 158 and EXIT
+    SET lastName = trim(rawLast, " \t")
+    IF isValidFullName(firstName, lastName)
+        ACCEPT lastName
+        BREAK name loop
+    DISPLAY message 103 (invalid name)
+END FOR
+IF lastName was not accepted
+    DISPLAY message 104 and EXIT
+SET fullName = firstName + " " + lastName
+
+INITIALIZE users as vector<User>
+TRY
+    loadVoteRecordsFile(VOTES_RECORD_FILENAME, users)
+CATCH MalformedFileException ex
+    IF logSecurityEvent(SECURITY_LOG_FILENAME, ex.getIncidentType(), ex.what()) fails
+        DISPLAY message 157
+        EXIT with error status
+    DISPLAY message 155
+    EXIT with error status
+END TRY
+
+IF users.size() >= VOTER_BASE_TOTAL
+    DISPLAY message 152 (election closed; no security event)
+    CALL declareWinner(users, systemMessages)
+    EXIT
+END IF
+
+IF hasVoted(users, fullName)
+    IF logSecurityEvent(SECURITY_LOG_FILENAME, "DUPLICATE_VOTE_ATTEMPT", fullName) fails
+        DISPLAY message 157
+        EXIT with error status
+    DISPLAY message 105 (duplicate voter) and EXIT
+END IF
+
+CREATE currentVoter(fullName)
+FOR attempt = 1 to MAX_TRIES (3)
+    IF readLine(message 106, rawBallot) fails
+        DISPLAY message 158 and EXIT
+    SET choiceInput = trim(rawBallot, " \t")
+    IF choiceInput.length() == 1 AND currentVoter.castVote(choiceInput[0])
+        ACCEPT ballot
+        BREAK ballot loop
+    DISPLAY message 107 (invalid ballot)
+END FOR
+IF ballot was not accepted
+    DISPLAY message 150 and EXIT
+
+SET nextId = users.size() + 1
+IF currentVoter.recordVote(VOTES_RECORD_FILENAME, nextId) fails
+    IF logSecurityEvent(SECURITY_LOG_FILENAME, "WRITE_FAILURE", fullName) fails
+        DISPLAY message 157
+    ELSE
+        DISPLAY message 156
+    EXIT with error status
+END IF
+
+APPEND currentVoter to cached users vector
+DISPLAY message 151 and currentVoter.getParty()
+
+IF users.size() == VOTER_BASE_TOTAL
+    DISPLAY message 152 (election closed)
+    CALL declareWinner(users, systemMessages)
+END IF
+EXIT
+END
