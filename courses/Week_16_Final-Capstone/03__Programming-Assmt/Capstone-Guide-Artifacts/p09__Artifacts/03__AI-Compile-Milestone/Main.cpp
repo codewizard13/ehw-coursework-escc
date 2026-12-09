@@ -20,14 +20,21 @@
  *     loading of votes_recorded.txt into a vector<User> cache, duplicate and
  *     file-integrity incident logging to security_log.txt, verified append-only
  *     vote persistence, automatic election closure at VOTER_BASE_TOTAL, and
- *     majority or second-to-last tie-breaker winner declaration.
+ *     majority winner declaration (intended second-to-last tie-breaker is
+ *     currently non-functional; see @known_issues).
  *
  * @purpose: Provides a tamper-evident, rule-enforced console voting workflow that
  *     demonstrates object-oriented encapsulation (User, SystemMessage,
  *     MalformedFileException), strict input and file validation, centralized
  *     messaging, and persistent audit logging in standard C++17.
  *
- * @status Full Working
+ * @status Ready for grading submission — Core voting, validation, admin view,
+ *     and security/file persistence features preserved; second-to-last
+ *     tie-breaker feature is known broken and left as-is due to deadline.
+ *
+ * @known_issues The second-to-last voter tie-breaker feature does not work
+ *     and is intentionally left unresolved in this submission so the remaining
+ *     working functionality can be handed in on time.
  *
  * @author Eric L. Hepperle
  * @date 2026-12-06
@@ -37,11 +44,13 @@
  * @ai_use Blueprint ambiguities resolved and multi-file C++17 implementation
  *     (Constants.h, SystemMessage.h/.cpp, User.h/.cpp, ElectionUtils.h/.cpp,
  *     Main.cpp) generated with Google AI Studio assistant based on the
- *     author's approved specification; see 07_AI_Studio_Review.md. Author has
- *     tested and verified the local build.
+ *     author's approved specification; see 07_AI_Studio_Review.md. Submitted
+ *     with known tie-breaker limitation noted above.
  *
  * @see https://github.com/codewizard13
  */
+
+
 
 #include "Constants.h"
 #include "ElectionUtils.h"
