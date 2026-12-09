@@ -58,7 +58,7 @@ Use a new, unused working-directory name for each clean first run; the commands 
 
 ## Rules and implementation/test mapping
 
-`R1`–`R9` correspond to the complete rules table in the [full blueprint](../01__Blueprint/06__Blueprint__Final.md). Test IDs refer to the [updated test table](../../p09__Artifacts/03__AI-Compile-Milestone/10__Updated-Test-Table.md).
+`R1`–`R9` correspond to the complete rules table in the [full blueprint](../01__Blueprint/06__Blueprint__Final.md). Test IDs refer to the [updated test table](../../p09__Artifacts/03__AI-Compile-Milestone/10__Updated-Test-Table.md); observed outcomes are recorded in the supplied `Eric-Hepperle-CIS-251-Warren__Assmt-Test-Tables.gsheet.pdf`.
 
 | Rule | Implementation | Test-table mapping |
 |---|---|---|
@@ -68,11 +68,11 @@ Use a new, unused working-directory name for each clean first run; the commands 
 | R4: Count/cache only after verified append; log write failures. | `User::recordVote()`; `Main.cpp` | T01, T07 |
 | R5: Close at `VOTER_BASE_TOTAL`; reject overflow. | `Constants.h`; `Main.cpp`; `isMalformedFile()` | T08, T10 |
 | R6: Missing/empty file, record validation, and malformed-file errors. | `loadVoteRecordsFile()`; `isMalformedFile()` | T01, T10–T12 |
-| R7: Intended tie-break by `(voteEpoch, ID)`; known nonfunctional limitation. | `declareWinner()`; `isChronologicallyAfter()` | T09 is an expected scenario only; do not mark as passed. |
+| R7: Intended tie-break by `(voteEpoch, ID)`; known nonfunctional limitation. | `declareWinner()`; `isChronologicallyAfter()` | T09 failed: Dwarves won, contrary to the expected Elves result. |
 | R8: Admin diagnostics and read-only file view. | `Main.cpp`; `displayAdminFileView()` | T13 |
 | R9: EOF exits without a partial vote. | `readLine()`; `Main.cpp` | No explicit EOF case is listed in T01–T13; add one and record its observed result. |
 
-**Test-evidence status:** The updated test table lists scenarios and expected outcomes, but has no observed-results column. Its entries do not by themselves prove the tests were run. Record actual observed results and the run environment before treating the test package as complete.
+**Recorded test results (2026-12-09 00:00:08):** The supplied results report marks T01–T08 and T10–T13 as passing (12 of 13); T09 failed. T09 expected Elves to win based on the earlier epoch, but observed Dwarves winning, so the tie-break remains unresolved. The linked Markdown table contains expected outcomes; the PDF contains the actual results and pass/fail statuses. R9 (EOF exits without a partial vote) has no explicit test in T01–T13 and still needs a recorded test. T14–T16 in the Markdown table are optional scenarios and are not included in the supplied results report.
 
 ## Data dictionary
 
