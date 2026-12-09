@@ -1,49 +1,49 @@
-# Algorithmic Blueprint: Simple Election Simulator
+# Blueprint: Simple Election Simulator (Final One-Page)
 
-**SOT:** `06__Blueprint__Final.md` | Compile-milestone behavior.
+**Source of truth:** `06__Blueprint__Final.md`; behavior from the compile milestone.
 
-## Problem and rules
+## Problem and Rules
 
-Voters cast one vote per run. Prevent invalid/duplicate votes and keep file, cache, and closure consistent through failures.
+A console run handles one voter. Preserve vote integrity and consistent file/cache/closure state through input and I/O failures.
 
-| Rule | Valid case | Invalid case and outcome |
+| Rule | Valid example | Invalid example / outcome |
 |---|---|---|
-| Trim first/last; first 2-20, last 2-40, full <=61; letters, one internal hyphen; no `|`. | `Mary-Jane Doe` | `J Doe`, `O'Neil`, `A|B`: retry; exit after 3 failures. |
-| Case-insensitive duplicate check; one trimmed ballot char: A/a=Elves, B/b=Dwarves. | ` a ` selects Elves. | Duplicate logs/stops; `AB`/`C` retries, then exits. |
-| Count verified saves only; close at `VOTER_BASE_TOTAL` (currently 4). | Fourth save closes. | Failed save not counted; overflow rejected. |
+| Trim names; first 2-20, last 2-40, full <=61; letters, one internal hyphen, no `\|`. | `Mary-Jane Doe` | `J Doe`, `O'Neil`, `A|B`: retry; exit after 3 failures. |
+| Case-insensitive duplicate check; ballot is one trimmed char: A/a=Elves, B/b=Dwarves. | ` a ` selects Elves. | Duplicate logs/stops; `AB`/`C` retries, then exits. |
+| Count verified appends only; close at `VOTER_BASE_TOTAL` (currently 4). | Fourth save closes. | Failed save not counted; overflow rejected. |
 
-## Data and design
+## Possible Architecture
 
 | Data | Type / range | Purpose; persistent? |
 |---|---|---|
 | `MAX_TRIES`; `VOTER_BASE_TOTAL` | `constexpr unsigned int`; 3; currently 4 | Retry/closure limits; no. |
-| `fullName`; `party`; `voteEpoch` | `std::string` (<=61); Elves/Dwarves; nonnegative `long` | Identity/choice/time; persisted. |
-| `users` | `std::vector<User>` | Duplicate/count/results cache; memory only. |
-| Vote / security files | `ID|date|time|epoch|name|party`; `EID|date|time|epoch|type|details` | Vote / incident records; persistent. |
+| `fullName`; `party`; `voteEpoch` | `std::string` (<=61); Elves/Dwarves; nonnegative `long` | Identity/choice/time; vote fields persist. |
+| `users` | `std::vector<User>` | One-load cache for duplicate/count/results; memory only. |
+| Vote / security records | `ID|date|time|epoch|name|party`; `EID|date|time|epoch|type|details` | Persistent vote and incident files. |
 
-**Design choice:** One append-only file plus a `vector<User>` cache, rather than party files/repeated scans, aligns IDs, duplicates, and tally; trade-off: strict validation. **Class contract:** After `castVote()`, `alreadyVoted` implies valid party/timestamps; it establishes this invariant. `recordVote()` assigns ID only after verified close. `main()` coordinates; `ElectionUtils` handles data and results.
+Invariant: `alreadyVoted` implies a valid party and timestamps; `User::castVote()` establishes it. `recordVote()` assigns ID only after verified close. `main()` coordinates; `ElectionUtils` validates/loads/searches/logs/reports; `SystemMessage` centralizes messages. Modules: `Constants.h`, `SystemMessage.*`, `User.*`, `ElectionUtils.*`, `Main.cpp`. Timestamps: `Month d, yyyy`; local `h:mm:ss am/pm`, no timezone.
 
-## Loop and exit policy
+## Loop and Exit Policy
 
-No outer menu: one voter/run. Retry each name part and ballot 3 times; EOF/exhaustion exits without a vote. Trimmed, case-insensitive `admin` opens read-only view, then exits. Closure, duplicate, or file/write error ends the run. Tie-break unresolved.
+One voter/run; no outer menu. First/last/ballot loops allow 3 tries; EOF/exhaustion exits without a vote. Trimmed any-case `admin` shows files read-only, then exits. Threshold closes before ballot; duplicate/file/write errors stop. Intended second-to-last tie-break by epoch/ID is marked nonfunctional and unresolved.
 
-## File format and failure policy
+## File Format and Failure Policy
 
-Load once; missing/empty means zero. Vote record: `ID|date|time|epoch|name|party`. Require six nonempty fields, sequential in-range IDs, numeric nonnegative epoch, unique names, exact party; strip one CR; reject blank/overflow. Date/time formats and loaded-name grammar are unchecked. Failed loads stop; never overwrite records. Append newline-safely; verify write/flush/close before counting. Read error logs ->155; write error ->156; log failure ->157. Admin reads only, no log.
+Load once; missing/empty means zero. Vote format: `ID|date|time|epoch|name|party`; six nonempty fields, sequential IDs within threshold, numeric nonnegative epoch, unique names, exact party. Normalize one CR; reject blank/overflow. Date/time and loaded-name formats are unchecked. Append newline-safely; verify write/flush/close before counting. Read error logs ->155; write error ->156; log failure ->157. Admin read-only, no log.
 
-## Compact pseudocode
+## Compact Pseudocode Illustration
 
 ```text
 BUILD messages
-FOR attempt=1..3: READ first; EOF -> EXIT; trimmed lowercase "admin" -> SHOW read-only files; EXIT; valid -> BREAK
-IF first name invalid after 3 tries: EXIT
+FOR attempt=1..3: READ first; EOF -> EXIT; trimmed any-case admin -> SHOW files; EXIT; valid -> BREAK
+IF first invalid: EXIT
 FOR attempt=1..3: READ last; EOF -> EXIT; valid full name -> BREAK
-IF full name invalid after 3 tries: EXIT
-LOAD/validate votes once; on error, log/report; EXIT
+IF full name invalid: EXIT
+LOAD votes once; error -> log/report; EXIT
 IF count >= VOTER_BASE_TOTAL: report closure/winner; EXIT
-IF duplicate full name: log/notify; EXIT
+IF duplicate: log/notify; EXIT
 CREATE User
-FOR attempt=1..3: READ ballot; EOF -> EXIT; valid choice -> BREAK
+FOR attempt=1..3: READ ballot; EOF -> EXIT; valid -> BREAK
 IF no valid choice: EXIT
 IF save fails: log/report; EXIT
 ADD voter to cache only after verified save
@@ -51,7 +51,10 @@ IF count == VOTER_BASE_TOTAL: report closure/winner
 EXIT
 ```
 
-## Hand predictions (before testing)
+## A Real Design Trade-off
 
-- **Ordinary:** 3 records + new B vote + verified append -> next ID saved, cache reaches 4, tally/winner path.
-- **Failure:** With 3 records, failed append -> no count/cache update; log `WRITE_FAILURE`, show 156 or (if logging fails) 157.
+Option A rescans the file; Option B loads once into `users`. Choose B: it reduces disk passes and aligns IDs, duplicates, and tally. Risk: cache/file drift; update cache only after verified save. Test duplicates and failed writes.
+
+**Hand predictions (complete by hand before testing):**
+- Ordinary first voter with no file: `________________`
+- Boundary/failure (ballot `AB` or failed write): `________________`
