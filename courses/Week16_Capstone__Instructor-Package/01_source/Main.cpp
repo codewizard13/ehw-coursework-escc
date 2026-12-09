@@ -32,6 +32,10 @@
  *     and security/file persistence features preserved; second-to-last
  *     tie-breaker feature is known broken and left as-is due to deadline.
  *
+ * @build_command 
+ *  g++ -std=c++17 -Wall -Wextra -pedantic Main.cpp User.cpp ElectionUtils.cpp
+ *    SystemMessage.cpp -o election
+ * 
  * @known_issues The second-to-last voter tie-breaker feature does not work
  *     and is intentionally left unresolved in this submission so the remaining
  *     working functionality can be handed in on time.

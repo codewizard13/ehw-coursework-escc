@@ -182,8 +182,9 @@ course guide.
 - **`Main.cpp`** — `main()` orchestrating the one-voter workflow, retry loops, admin path, vote loading, duplicate handling, persistence, cache update, and threshold check.
 - **`election.exe`** — Compile-milestone executable; source and reproducible build instructions remain the submission evidence.
 
-Build command:
-`g++ -std=c++17 -Wall -Wextra -pedantic Main.cpp User.cpp ElectionUtils.cpp SystemMessage.cpp -o election`
+### Build Command
+
+> `g++ -std=c++17 -Wall -Wextra -pedantic Main.cpp User.cpp ElectionUtils.cpp SystemMessage.cpp -o election`
 
 ### Unit and Responsibility Overview
 
