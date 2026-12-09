@@ -1,3 +1,48 @@
+/**
+ * @brief Election Simulator — Week 16 C++ programming assignment:
+ *        Capstone: The Object-Oriented Logic & Architecture Challenge.
+ *
+ * @course ESCC, CIS-251 - C++ Programming
+ * @assignment Week 16 Programming Assignment
+ * @lesson_focus Capstone: The Object-Oriented Logic & Architecture Challenge.
+ *
+ * @instructions: Identify a real problem, decide how it should be solved, and
+ *     document your reasoning before AI generates code. Use Google AI Studio
+ *     as your coding assistant. You may ask it to write most or all
+ *     implementation code, but you must understand, test, and explain every
+ *     submitted part. A program you cannot explain does not
+ *     demonstrate mastery.
+ *
+ * @description: Implements the single-run console entry point for the Elves vs.
+ *     Dwarves election simulator. Orchestrates centralized SystemMessage lookups
+ *     (100-107, 150-159, 500-506), voter name and ballot validation with up to
+ *     MAX_TRIES (3) retries, strictly read-only admin file inspection, single-pass
+ *     loading of votes_recorded.txt into a vector<User> cache, duplicate and
+ *     file-integrity incident logging to security_log.txt, verified append-only
+ *     vote persistence, automatic election closure at VOTER_BASE_TOTAL, and
+ *     majority or second-to-last tie-breaker winner declaration.
+ *
+ * @purpose: Provides a tamper-evident, rule-enforced console voting workflow that
+ *     demonstrates object-oriented encapsulation (User, SystemMessage,
+ *     MalformedFileException), strict input and file validation, centralized
+ *     messaging, and persistent audit logging in standard C++17.
+ *
+ * @status Full Working
+ *
+ * @author Eric L. Hepperle
+ * @date 2026-12-06
+ * @updated 2026-12-08
+ * @version 1.0
+ *
+ * @ai_use Blueprint ambiguities resolved and multi-file C++17 implementation
+ *     (Constants.h, SystemMessage.h/.cpp, User.h/.cpp, ElectionUtils.h/.cpp,
+ *     Main.cpp) generated with Google AI Studio assistant based on the
+ *     author's approved specification; see 07_AI_Studio_Review.md. Author has
+ *     tested and verified the local build.
+ *
+ * @see https://github.com/codewizard13
+ */
+
 #include "Constants.h"
 #include "ElectionUtils.h"
 #include "SystemMessage.h"
