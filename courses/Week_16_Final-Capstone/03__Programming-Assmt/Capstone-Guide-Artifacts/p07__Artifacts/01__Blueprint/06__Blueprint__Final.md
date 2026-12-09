@@ -18,6 +18,8 @@
 > - **Target Build:** Multi-file C++17 (`g++ -std=c++17 -Wall -Wextra -pedantic`)
 > --- --- ---
 
+> **Change note:** Compared with [Blueprint v1](05__Blueprint__v1.md), this version aligns the rules and workflow with the compile-milestone source: it updates name limits and retries, adds the implemented admin and file-validation/persistence behavior, and marks the tie-break as nonfunctional and unverified.
+
 ## 🎯 Problem Statement
 
 This project models a console election in which each program run processes one voter who chooses between `"Elves"` and `"Dwarves"`. The program trims voter input, validates the names and ballot, and allows a `MAX_TRIES` (`3`) retry loop for voter name parts and ballot choices. During normal operation it loads and validates `votes_recorded.txt` once into an in-memory `vector<User>` and uses that cache for case-insensitive duplicate-vote prevention, vote counting, sequential `ID` tracking, and winner calculation. A vote is appended only after a newline-safe write is verified; the cache changes only after the save succeeds.

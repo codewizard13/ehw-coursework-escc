@@ -2,9 +2,15 @@
 
 **Source of truth:** `06__Blueprint__Final.md`; behavior from the compile milestone.
 
-## Problem and Rules
+## Problem Statement
 
-A console run handles one voter. Preserve vote integrity and consistent file/cache/closure state through input and I/O failures.
+A console run processes one voter choosing between Elves and Dwarves. It must prevent invalid and duplicate votes while keeping the saved file, in-memory count, and closure decision consistent through input and file failures.
+
+## Rules
+
+### Three-Rule Summary
+
+These three rows group the core rules to fit this one-page version: identity validation, duplicate/ballot handling, and persistence/closure. They are not the only project rules; the full specification has nine rules plus detailed policies. See the [full Blueprint Final](06__Blueprint__Final.md) for all requirements and exceptions.
 
 | Rule | Valid example | Invalid example / outcome |
 |---|---|---|
