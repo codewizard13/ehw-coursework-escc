@@ -164,7 +164,7 @@ The election closes when the recorded vote count reaches `VOTER_BASE_TOTAL` (cur
 Build command:
 `g++ -std=c++17 -Wall -Wextra -pedantic Main.cpp User.cpp ElectionUtils.cpp SystemMessage.cpp -o election`
 
-### Class and Function Table
+### Unit and Responsibility Overview
 
 | Unit | Responsibility |
 |---|---|
@@ -183,6 +183,89 @@ Build command:
 | `declareWinner(users, systemMessages)` | Uses the cached const vector, counts each party, displays the tally and a majority winner, or attempts the v3 second-to-last tie-breaker. `Main.cpp` labels tie handling nonfunctional. |
 | `displayAdminFileView(votesFilename, logFilename, systemMessages)` | Attempts to validate vote data, displays exception details if needed, and prints both files read-only. Does not log incidents. |
 | `main()` | Executes welcome, name/admin flow, single-pass vote loading, role-appropriate error handling, threshold closure, duplicate check/logging, ballot retries, verified save, cache update, and winner check. Each run handles one voter. |
+
+### Class and Function Tables (Required Format)
+
+The class/function plan specifies `Method | Signature | Behavior | Status` for
+class methods and `Function | Signature | Behavior | Status` for global
+functions. These tables follow that format and describe the compile-milestone
+source. “Implemented” means the declaration/implementation is present; it does
+not claim a runtime test passed.
+
+#### Class Summary
+
+| Class or type | Private state / invariant | Public API and responsibility | Status |
+|---|---|---|---|
+| `User` | Private `id`, `fullName`, `party`, `alreadyVoted`, `voteEpoch`, `dateVotedStr`, `timeVotedStr`. A successful vote has a valid party, `alreadyVoted == true`, and timestamp fields set. | Constructors, const getters, `castVote()`, `recordVote()`, and `formatTimestamp()`; represents a new or loaded voter. | Implemented |
+| `SystemMessage` | Private `code`, `audience`, and `message`. | Constructor and const getters; represents one centralized voter/admin message. | Implemented |
+| `MalformedFileException` | Inherits `std::runtime_error`; stores private error `code` and `incidentType`. | Constructor and getters; carries file-validation details to normal/admin handling. | Implemented |
+| `MessageAudience` | Scoped values `Voter` and `Admin`. | Labels the intended audience of each `SystemMessage`. | Implemented |
+
+#### Public Class Methods
+
+| Method | Signature | Behavior | Status |
+|---|---|---|---|
+| `User` default constructor | `User()` | Initializes an unsaved user with `id == 0`, empty strings, `alreadyVoted == false`, and `voteEpoch == 0`. | Implemented |
+| `User` new-voter constructor | `explicit User(const std::string& fullName)` | Initializes a new unsaved user and stores the supplied name. | Implemented |
+| `User` historical-record constructor | `User(unsigned int id, const std::string& dateVotedStr, const std::string& timeVotedStr, long voteEpoch, const std::string& fullName, const std::string& party)` | Loads a persisted record and sets `alreadyVoted == true`. | Implemented |
+| `User::getId` | `unsigned int getId() const` | Returns the record ID. | Implemented |
+| `User::getFullName` | `const std::string& getFullName() const` | Returns the stored name read-only. | Implemented |
+| `User::getParty` | `const std::string& getParty() const` | Returns the selected party read-only. | Implemented |
+| `User::hasAlreadyVoted` | `bool hasAlreadyVoted() const` | Returns the vote-state flag. | Implemented |
+| `User::getVoteEpoch` | `long getVoteEpoch() const` | Returns the vote epoch. | Implemented |
+| `User::getDateVotedStr` | `const std::string& getDateVotedStr() const` | Returns the formatted vote date read-only. | Implemented |
+| `User::getTimeVotedStr` | `const std::string& getTimeVotedStr() const` | Returns the formatted vote time read-only. | Implemented |
+| `User::castVote` | `bool castVote(char choice)` | Accepts A/a or B/b once; sets party, state, epoch, date, and time, and returns success/failure. | Implemented |
+| `User::recordVote` | `bool recordVote(const std::string& filename, unsigned int nextId)` | Appends and verifies a record; assigns the ID only after successful close; returns success/failure. | Implemented |
+| `User::formatTimestamp` | `static void formatTimestamp(long epoch, std::string& outDate, std::string& outTime)` | Writes formatted date/time through output references. | Implemented |
+| `SystemMessage` constructor | `SystemMessage(int code, MessageAudience audience, const std::string& message)` | Initializes one message entry. | Implemented |
+| `SystemMessage::getCode` | `int getCode() const` | Returns the stored message code. | Implemented |
+| `SystemMessage::getAudience` | `MessageAudience getAudience() const` | Returns the intended audience. | Implemented |
+| `SystemMessage::getMessage` | `const std::string& getMessage() const` | Returns the stored message read-only. | Implemented |
+| `MalformedFileException` constructor | `MalformedFileException(int code, const std::string& incidentType, const std::string& details)` | Initializes the runtime-error text and stores its code/type. | Implemented |
+| `MalformedFileException::getCode` | `int getCode() const` | Returns the stored diagnostic code. | Implemented |
+| `MalformedFileException::getIncidentType` | `const std::string& getIncidentType() const` | Returns the stored incident type read-only. | Implemented |
+
+#### Global Functions
+
+| Function | Signature | Behavior | Status |
+|---|---|---|---|
+| `buildSystemMessages` | `std::vector<SystemMessage> buildSystemMessages()` | Builds the centralized message table. | Implemented |
+| `getSystemMessage` | `const std::string& getSystemMessage(const std::vector<SystemMessage>& table, int code)` | Looks up a message by code; throws `std::out_of_range` if absent. | Implemented |
+| `trim` | `std::string trim(const std::string& text, const std::string& charsToTrim)` | Returns a trimmed copy without modifying the input. | Implemented |
+| `toLowerStr` | `std::string toLowerStr(const std::string& text)` | Returns a lowercase copy for case-insensitive comparisons. | Implemented |
+| `readLine` | `bool readLine(const std::string& prompt, std::string& text)` | Displays the prompt, writes input through `text`, and returns `false` on EOF. | Implemented |
+| `isValidNamePart` | `bool isValidNamePart(const std::string& part, int minLen, int maxLen)` | Returns whether the part meets character and length rules. | Implemented |
+| `isValidFullName` | `bool isValidFullName(const std::string& first, const std::string& last)` | Checks both parts and the joined-name limit. | Implemented |
+| `isMalformedFile` | `bool isMalformedFile(const std::vector<std::string>& lines, int& outCode, std::string& outIncidentType, std::string& outDetails)` | Returns whether file data is malformed; reports code/type/details via output references. | Implemented |
+| `loadVoteRecordsFile` | `void loadVoteRecordsFile(const std::string& filename, std::vector<User>& users)` | Clears/fills `users` by reference; missing file is empty; malformed/unreadable data throws `MalformedFileException`. | Implemented |
+| `logSecurityEvent` | `bool logSecurityEvent(const std::string& logFilename, const std::string& incidentType, const std::string& details)` | Appends an event and returns whether write, flush, and close succeeded. | Implemented |
+| `hasVoted` | `bool hasVoted(const std::vector<User>& users, const std::string& fullName)` | Searches the collection read-only for a case-insensitive duplicate. | Implemented |
+| `declareWinner` | `void declareWinner(const std::vector<User>& users, const std::vector<SystemMessage>& systemMessages)` | Displays tally and majority; attempts the tie-break, which `Main.cpp` labels nonfunctional and unverified. | Present; tie behavior unresolved |
+| `displayAdminFileView` | `void displayAdminFileView(const std::string& votesFilename, const std::string& logFilename, const std::vector<SystemMessage>& systemMessages)` | Displays validation diagnostics and raw vote/security files without writing to them. | Implemented |
+| `main` | `int main()` | Coordinates a one-voter run, retries, loading, duplicate handling, persistence, cache update, and threshold closure. | Implemented |
+
+#### Internal File-Scope Helpers
+
+These anonymous-namespace helpers are implementation details rather than public
+module APIs; they are listed for completeness in the same signature/behavior/
+status format.
+
+| Function | Signature | Behavior | Status |
+|---|---|---|---|
+| `splitPipeFields` | `std::vector<std::string> splitPipeFields(const std::string& line)` | Splits one record at pipe delimiters. | Implemented |
+| `parseStrictUnsignedInt` | `bool parseStrictUnsignedInt(const std::string& text, unsigned int& outValue)` | Accepts digits only, checks range, and writes the parsed value through `outValue`. | Implemented |
+| `parseStrictNonNegativeLong` | `bool parseStrictNonNegativeLong(const std::string& text, long& outValue)` | Accepts nonnegative digits only, checks range, and writes the parsed value through `outValue`. | Implemented |
+| `logFileNeedsLeadingNewline` | `bool logFileNeedsLeadingNewline(const std::string& filename)` | Checks whether appending to a nonempty log requires a leading newline. | Implemented |
+| `isChronologicallyAfter` | `bool isChronologicallyAfter(const User& lhs, const User& rhs)` | Compares vote epochs, then IDs when epochs match. | Implemented; used by unresolved tie-break |
+| `printRawFileReadOnly` | `void printRawFileReadOnly(const std::string& filename, int unreadableCode, const std::vector<SystemMessage>& systemMessages)` | Prints a file or the corresponding unreadable diagnostic without modifying it. | Implemented |
+| `fileNeedsLeadingNewline` | `bool fileNeedsLeadingNewline(const std::string& filename)` | Checks whether appending a vote record requires a leading newline. | Implemented |
+
+The signatures explicitly show parameters and results. `readLine()` returns
+input through `std::string&`; `loadVoteRecordsFile()` fills
+`std::vector<User>&`; and read-only collection functions accept
+`const std::vector<User>&`. Runtime test outcomes belong in the test evidence,
+not in the source-presence status above.
 
 ## 🔄 Compact Algorithm
 
