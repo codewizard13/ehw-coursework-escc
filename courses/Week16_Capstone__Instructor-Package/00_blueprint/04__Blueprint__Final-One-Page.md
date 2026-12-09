@@ -30,7 +30,7 @@ These three rows group the core rules to fit this one-page version: identity val
 | `MAX_TRIES`; `VOTER_BASE_TOTAL` | `constexpr unsigned int`; 3; currently 4 | Retry/closure limits; no. |
 | `fullName`; `party`; `voteEpoch` | `std::string` (<=61); Elves/Dwarves; nonnegative `long` | Identity/choice/time; vote fields persist. |
 | `users` | `std::vector<User>` | One-load cache for duplicate/count/results; memory only. |
-| Vote / security records | `ID|date|time|epoch|name|party`; `EID|date|time|epoch|type|details` | Persistent vote and incident files. |
+| Vote / security records | `ID\|date\|time\|epoch\|name\|party`; `EID\|date\|time\|epoch\|type\|details` | Persistent vote and incident files. |
 
 - **User (`class`):** Invariant: `alreadyVoted` implies a valid party and timestamps; `User::castVote()` establishes it. `recordVote()` assigns ID only after verified close.
 - **Collection & dictionary:** `std::vector<User> users` is the one-load cache; `SystemMessage` centralizes messages.
