@@ -1,6 +1,6 @@
 | # | Scenario | Input / Setup | Expected Result |
 |---|---|---|---|
-| T01 | Valid vote, first run | Delete `votes_recorded.txt` & `security_log.txt`; input `Jane`, `Doe`, `A` | Prints `151` + `Elves`. `votes_recorded.txt` has `1|date|time|epoch|Jane Doe|Elves`. No `security_log.txt` created. |
+| T01 | Valid vote, first run | Delete `votes_recorded.txt` & `security_log.txt`; input `Jane`, `Doe`, `A` | Prints `151` + `Elves`. `votes_recorded.txt` has `1\|date\|time\|epoch\|Jane Doe\|Elves`. No `security_log.txt` created. |
 | T02 | Name validation & single internal hyphen | `J4ne`, then `Valerie`, then `Russell-Clausell`, then `A` | First attempt prints `103`. `Valerie Russell-Clausell` accepted (`-Jane`, `Ann--Marie`, `Jane-` rejected). |
 | T03 | Name retries exhausted | `1`, `2`, `3` at first-name prompt | Prints `103` three times, then `104`, exits with no ballot and no file write. |
 | T04 | Duplicate voter | `jane`, `DOE` after `Jane Doe` is in `votes_recorded.txt` | `DUPLICATE_VOTE_ATTEMPT` appended to `security_log.txt`; prints `105`; exits with no ballot. |
