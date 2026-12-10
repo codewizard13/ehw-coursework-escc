@@ -2,7 +2,7 @@
 
 ## 📅 Project Information
 
-- **Course:** CIS-251 C++ Programming, Week 16
+- **Course:** CIS-251 — C++ Programming | Warren | Fall 2026
 - **Project:** Capstone: The Object-Oriented Logic & Architecture Challenge
 - **Student Author:** Eric L. Hepperle
 - **Implementation source of truth:** [`01_source/`](01_source/)
