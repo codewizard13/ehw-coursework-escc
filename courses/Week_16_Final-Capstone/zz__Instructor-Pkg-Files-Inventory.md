@@ -17,7 +17,7 @@ This combines the **“Package for the instructor”** section of the `capstone 
 - [x] **Sample text data:** Fictional, sanitized records suitable for demonstrating file loading/saving.
 - [x] **README and build/run instructions:** Cover purpose, inputs/outputs, rule IDs, data dictionary, class invariant, function/module signatures, file format and error policies, requirements-to-code/test mapping, exact build command and compiler version, and API-key status.
 - [x] **Test evidence:** At least **10 documented tests** with independently predicted expected results and actual observed results. Include compile/run and persistence evidence, failure paths, and evidence of the logic correction and successful retest.
-- [ ] **AI Assistance Log:** At least five significant prompt/response exchanges, your accepted/rejected/revised decisions and reasons, and what you verified.
+- [x] **AI Assistance Log:** At least five significant prompt/response exchanges, your accepted/rejected/revised decisions and reasons, and what you verified.
 - [ ] **Design records:** At least three decisions documenting alternatives, your choice and rationale, trade-offs, and a test that checks the decision.
 - [ ] **Written reflection:** Approximately one page, in your own words, about your problem-solving, design trade-offs, AI oversight, and what you learned.
 - [x] **Privacy check:** Remove API keys, passwords, tokens, private data, and real personal/client/student records.
