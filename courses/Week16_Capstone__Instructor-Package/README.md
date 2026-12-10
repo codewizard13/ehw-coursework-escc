@@ -4,7 +4,7 @@
 
 - **Course:** CIS-251 C++ Programming, Week 16
 - **Project:** Capstone: The Object-Oriented Logic & Architecture Challenge
-- **Implementation source of truth:** [`p09__Artifacts/03__AI-Compile-Milestone`](../../p09__Artifacts/03__AI-Compile-Milestone)
+- **Implementation source of truth:** [`01_source/`](01_source/)
 - **Language/build target:** C++17 console application
 
 ---
@@ -15,32 +15,32 @@ Each run processes one voter choosing between Elves and Dwarves. The program val
 
 This is a classroom simulation, not production election or security software. The second-to-last-voter tie-break is attempted in `ElectionUtils.cpp` but is explicitly marked nonfunctional in `Main.cpp`; its result is unresolved and must not be described as verified.
 
-See the [full Blueprint Final](../01__Blueprint/06__Blueprint__Final.md) for all rules and policies, the [one-page blueprint](../01__Blueprint/07__Blueprint__Final-One-Page.md), and the [compile-milestone source directory](../../p09__Artifacts/03__AI-Compile-Milestone).
+See the [full Blueprint Final](00_blueprint/03__Blueprint__Final.md) for all rules and policies, the [one-page blueprint](00_blueprint/04__Blueprint__Final-One-Page.md), and the [sample test data](02_sample-data/01__Sample-Test-Data.md). The package's [source files](01_source/) are the implementation source of truth. Supporting materials also include the [test table](03_tests/Eric-Hepperle-CIS-251-Warren__Assmt16-Capstone-Test-Table.gsheet.pdf), [test evidence](03_tests/Eric-Hepperle-CIS-251-Warren__WK-16-Assmt-Capstone__Test-Evidence.gdoc.pdf), [AI assistance logs](04_AI-Assistance-Logs/), and [design records](05_design-records/).
 
 ## 📁 Source Files
 
 | File | Responsibility |
 |---|---|
-| `Constants.h` | Name limits, retry and closure thresholds, and data filenames. |
-| `User.h/.cpp` | Encapsulated voter record, vote-state invariant, timestamp formatting, and verified vote append. |
-| `SystemMessage.h/.cpp` | `MessageAudience`, `SystemMessage`, `MalformedFileException`, and centralized messages. |
-| `ElectionUtils.h/.cpp` | Input/name helpers, file validation/loading, security logging, duplicate search, winner reporting, and admin view. |
-| `Main.cpp` | One-voter workflow, retry/exit handling, persistence, and election closure. |
+| [`Constants.h`](01_source/Constants.h) | Name limits, retry and closure thresholds, and data filenames. |
+| [`User.h`](01_source/User.h) / [`User.cpp`](01_source/User.cpp) | Encapsulated voter record, vote-state invariant, timestamp formatting, and verified vote append. |
+| [`SystemMessage.h`](01_source/SystemMessage.h) / [`SystemMessage.cpp`](01_source/SystemMessage.cpp) | `MessageAudience`, `SystemMessage`, `MalformedFileException`, and centralized messages. |
+| [`ElectionUtils.h`](01_source/ElectionUtils.h) / [`ElectionUtils.cpp`](01_source/ElectionUtils.cpp) | Input/name helpers, file validation/loading, security logging, duplicate search, winner reporting, and admin view. |
+| [`Main.cpp`](01_source/Main.cpp) | One-voter workflow, retry/exit handling, persistence, and election closure. |
 
-`Main.cpp`, the headers, and their matching implementations in the compile-milestone directory are authoritative. The older class/function plan is a planning document; use current headers for implementation signatures.
+The files in `01_source/` are authoritative for this instructor package. Use the current headers for implementation signatures.
 
 ## 🛠️ Build and Run
 
-Use a C++17 compiler. The build was checked with **MSYS2 UCRT64 GCC 16.1.0** (`g++.exe (Rev5, Built by MSYS2 project) 16.1.0`) with no warnings.
+**Compiler verified:** MSYS2 UCRT64 GCC 16.1.0 (`g++.exe (Rev5, Built by MSYS2 project) 16.1.0`). The package sources compiled without warnings using the same source list and flags as the command below; validation used a temporary output name to preserve the packaged executable.
 
-From this README's directory, locate the source folder and build:
+From the instructor-package directory, build the source:
 
 ```powershell
-Set-Location ..\..\p09__Artifacts\03__AI-Compile-Milestone
+Set-Location .\01_source
 g++ -std=c++17 -Wall -Wextra -pedantic Main.cpp User.cpp ElectionUtils.cpp SystemMessage.cpp -o election
 ```
 
-On Windows, the output is `election.exe`. The program reads and writes `votes_recorded.txt` and `security_log.txt` relative to the **current working directory**, not the executable's directory. Run it from a writable working directory containing the data files you intend to use:
+On Windows, the output is `election.exe`. The program reads and writes `votes_recorded.txt` and `security_log.txt` relative to the **current working directory**, not the executable's directory. For a clean first run, create a fresh working directory with no vote file and copy the executable there:
 
 ```powershell
 New-Item -ItemType Directory -Path .\demo-run | Out-Null
@@ -50,11 +50,11 @@ Push-Location .\demo-run
 Pop-Location
 ```
 
-Use a new, unused working-directory name for each clean first run; the commands above expect `demo-run` not to exist yet. A missing vote file is treated as empty and created on the first successful vote. The compile-milestone folder currently contains a deliberately malformed `votes_recorded.txt` sample (`elves` has incorrect casing) and its corresponding security-log entry. Do not run from that folder or overwrite those sample fixtures.
+Use a new, unused working-directory name for each clean first run; the commands above expect `demo-run` not to exist yet. A missing vote file is treated as empty and created on the first successful vote. The package's `01_source\votes_recorded.txt` contains four valid sample records, so running from `01_source` starts with an already-closed election. Fictional test scenarios, including malformed-file examples, are documented in [`02_sample-data/01__Sample-Test-Data.md`](02_sample-data/01__Sample-Test-Data.md). Prepare any file-based test in a disposable working directory; do not overwrite the supplied sample data.
 
 ## 🔄 Inputs and Outputs
 
-- **Voter path:** Enter first name, last name, then one ballot character: `A`/`a` for Elves or `B`/`b` for Dwarves. Names and ballot input are trimmed for spaces/tabs. Invalid name parts and ballot choices may be retried up to `MAX_TRIES` (`3`).
+- **Voter path:** Enter first name, last name, then one ballot character: `A`/`a` for Elves or `B`/`b` for Dwarves. Name and ballot input are trimmed for spaces/tabs. Name parts must be 2–20 characters for the first name and 2–40 for the last, contain letters with at most one internal hyphen, and form a full name of no more than 61 characters. Invalid name parts and ballot choices may be retried up to `MAX_TRIES` (`3`).
 - **Admin path:** Enter `admin` in any case at the first-name prompt. The program skips the remaining voter prompts, displays diagnostics and raw files read-only, and exits without recording an incident.
 - **EOF:** If input ends at a prompt, message `158` is shown and the program exits without a partial vote.
 - **Console output:** Prompts, status, errors, closure, and tally messages come from the `SystemMessage` table. Regular voter totals are reported at closure.
@@ -62,7 +62,7 @@ Use a new, unused working-directory name for each clean first run; the commands 
 
 ## ⚖️ Rules and Implementation/Test Mapping
 
-`R1`–`R9` correspond to the complete rules table in the [full blueprint](../01__Blueprint/06__Blueprint__Final.md). Test IDs refer to the [updated test table](../../p09__Artifacts/03__AI-Compile-Milestone/10__Updated-Test-Table.md); observed outcomes are recorded in the supplied `Eric-Hepperle-CIS-251-Warren__Assmt-Test-Tables.gsheet.pdf`.
+`R1`–`R9` correspond to the complete rules table in the [full blueprint](00_blueprint/03__Blueprint__Final.md). Test IDs refer to the test-table PDF in [`03_tests/`](03_tests/); the package also includes a separate [test-evidence PDF](03_tests/Eric-Hepperle-CIS-251-Warren__WK-16-Assmt-Capstone__Test-Evidence.gdoc.pdf).
 
 | Rule | Implementation | Test-table mapping |
 |---|---|---|
@@ -78,7 +78,7 @@ Use a new, unused working-directory name for each clean first run; the commands 
 
 ### 🧪 Recorded Test Results
 
-**Recorded test results (2026-12-09 00:00:08):** The supplied results report marks T01–T08 and T10–T13 as passing (12 of 13); T09 failed. T09 expected Elves to win based on the earlier epoch, but observed Dwarves winning, so the tie-break remains unresolved. The linked Markdown table contains expected outcomes; the PDF contains the actual results and pass/fail statuses. R9 (EOF exits without a partial vote) has no explicit test in T01–T13 and still needs a recorded test. T14–T16 in the Markdown table are optional scenarios and are not included in the supplied results report.
+**Recorded test results (2026-12-09 00:00:08):** The supplied test-table report marks T01–T08 and T10–T13 as passing (12 of 13); T09 failed. T09 expected Elves to win based on the earlier epoch, but observed Dwarves winning, so the tie-break remains unresolved. The package's [test-table PDF](03_tests/Eric-Hepperle-CIS-251-Warren__Assmt16-Capstone-Test-Table.gsheet.pdf) records expected and actual results with pass/fail status; the [test-evidence PDF](03_tests/Eric-Hepperle-CIS-251-Warren__WK-16-Assmt-Capstone__Test-Evidence.gdoc.pdf) contains supporting evidence. R9 (EOF exits without a partial vote) has no explicit test in T01–T13 and still needs a recorded test. Optional scenarios T14–T16 are not included in the reported results.
 
 ## 📚 Data Dictionary
 
@@ -88,7 +88,8 @@ Use a new, unused working-directory name for each clean first run; the commands 
 | `MAX_FIRST_NAME_LENGTH`; `MAX_LAST_NAME_LENGTH` | `constexpr unsigned int`, 20; 40 | Maximum first/last-name lengths. | No |
 | `MAX_FULL_NAME_LENGTH` | `constexpr unsigned int`, 61 | Maximum joined full name. | No |
 | `MAX_TRIES`; `VOTER_BASE_TOTAL` | `constexpr unsigned int`, 3; currently 4 | Input retry limit; configured election-closing total. | No |
-| `User::id` / `EID` | `unsigned int`; vote IDs 1–4, incident IDs increase from 1 | Vote-record/event sequence identifiers. | Yes, in corresponding file |
+| `User::id` | `unsigned int`; `0` before save, then `1` through `VOTER_BASE_TOTAL` (currently 4) | Sequential vote-record ID; assigned after a verified append. | Yes, in vote file |
+| `EID` | `unsigned int`; starts at 1 and increases from the largest parseable log ID | Security-log event sequence ID. | Yes, in security log |
 | `fullName`; `party` | `std::string`; max 61; `"Elves"` or `"Dwarves"` | Voter identity and choice. | Yes, in vote record |
 | `alreadyVoted` | `bool` | Protects the `User` vote-state invariant. | No; reconstructed on file load |
 | `voteEpoch` | `long`, nonnegative Unix timestamp after vote | Vote/event time ordering. | Yes, in corresponding file |
@@ -100,7 +101,7 @@ Use a new, unused working-directory name for each clean first run; the commands 
 
 **`User` invariant:** after a successful `castVote()`, `alreadyVoted` is true, `party` is exactly `"Elves"` or `"Dwarves"`, and `voteEpoch`, `dateVotedStr`, and `timeVotedStr` are set. The historical-record constructor restores this state when loading. `recordVote()` sets the record ID only after the append, flush, and close are verified.
 
-Selected signatures from the compile-milestone headers (member declarations are shown in their class scope):
+Selected signatures from the package headers (member declarations are shown in their class scope):
 
 ```cpp
 // User.h
@@ -164,7 +165,7 @@ void displayAdminFileView(const std::string& votesFilename,
 int main();
 ```
 
-`loadVoteRecordsFile()` fills the caller's vector by reference. `hasVoted()` and `declareWinner()` take const references and do not modify the cached collection. See the [full blueprint's class/function tables](../01__Blueprint/06__Blueprint__Final.md) for detailed behavior and the source headers for the complete public declarations.
+`loadVoteRecordsFile()` fills the caller's vector by reference. `hasVoted()` and `declareWinner()` take const references and do not modify the cached collection. See the [full blueprint's class/function tables](00_blueprint/03__Blueprint__Final.md) for detailed behavior and the source headers for the complete public declarations.
 
 ## 📄 File Formats and Failure Policies
 
@@ -181,3 +182,8 @@ int main();
 ## 🔐 API-Key and Privacy Status
 
 This is a local C++ console application. It does not call an external API and requires no API key, password, token, or network credential. The included sample records use fictional data. Keep real voter or other personal information out of submitted files.
+## 🔮 Future Updates
+
+These are possible updates I'm considering for developing this project further after grading / class ends.
+
+- [ ] README: Add full error/msg reference table
