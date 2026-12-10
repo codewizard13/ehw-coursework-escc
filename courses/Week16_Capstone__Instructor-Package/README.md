@@ -11,6 +11,8 @@
 
 ## 🧭 Purpose and Status
 
+In simple terms, this project is a small practice election: voters choose between Elves and Dwarves, the program saves valid votes, helps prevent the same person from voting twice, and shows the results once enough votes have been collected. It demonstrates how a C++ program can collect information, check it, and keep it for later.
+
 Each run processes one voter choosing between Elves and Dwarves. The program validates names and ballots, checks for duplicate voters, appends verified vote records, and reports the tally when the configured voter threshold is reached. It also provides a read-only admin view and logs selected file-integrity and voting incidents.
 
 This is a classroom simulation, not production election or security software. The second-to-last-voter tie-break is attempted in `ElectionUtils.cpp` but is explicitly marked nonfunctional in `Main.cpp`; its result is unresolved and must not be described as verified.
