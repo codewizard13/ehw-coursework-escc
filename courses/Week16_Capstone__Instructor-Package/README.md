@@ -1,11 +1,15 @@
-# Simple Election Simulator
+# 🗂️ Simple Election Simulator — Instructor Package README
+
+## 📅 Project Information
 
 - **Course:** CIS-251 C++ Programming, Week 16
 - **Project:** Capstone: The Object-Oriented Logic & Architecture Challenge
 - **Implementation source of truth:** [`p09__Artifacts/03__AI-Compile-Milestone`](../../p09__Artifacts/03__AI-Compile-Milestone)
 - **Language/build target:** C++17 console application
 
-## Purpose and status
+---
+
+## 🧭 Purpose and Status
 
 Each run processes one voter choosing between Elves and Dwarves. The program validates names and ballots, checks for duplicate voters, appends verified vote records, and reports the tally when the configured voter threshold is reached. It also provides a read-only admin view and logs selected file-integrity and voting incidents.
 
@@ -13,7 +17,7 @@ This is a classroom simulation, not production election or security software. Th
 
 See the [full Blueprint Final](../01__Blueprint/06__Blueprint__Final.md) for all rules and policies, the [one-page blueprint](../01__Blueprint/07__Blueprint__Final-One-Page.md), and the [compile-milestone source directory](../../p09__Artifacts/03__AI-Compile-Milestone).
 
-## Source files
+## 📁 Source Files
 
 | File | Responsibility |
 |---|---|
@@ -25,7 +29,7 @@ See the [full Blueprint Final](../01__Blueprint/06__Blueprint__Final.md) for all
 
 `Main.cpp`, the headers, and their matching implementations in the compile-milestone directory are authoritative. The older class/function plan is a planning document; use current headers for implementation signatures.
 
-## Build and run
+## 🛠️ Build and Run
 
 Use a C++17 compiler. The build was checked with **MSYS2 UCRT64 GCC 16.1.0** (`g++.exe (Rev5, Built by MSYS2 project) 16.1.0`) with no warnings.
 
@@ -48,7 +52,7 @@ Pop-Location
 
 Use a new, unused working-directory name for each clean first run; the commands above expect `demo-run` not to exist yet. A missing vote file is treated as empty and created on the first successful vote. The compile-milestone folder currently contains a deliberately malformed `votes_recorded.txt` sample (`elves` has incorrect casing) and its corresponding security-log entry. Do not run from that folder or overwrite those sample fixtures.
 
-## Inputs and outputs
+## 🔄 Inputs and Outputs
 
 - **Voter path:** Enter first name, last name, then one ballot character: `A`/`a` for Elves or `B`/`b` for Dwarves. Names and ballot input are trimmed for spaces/tabs. Invalid name parts and ballot choices may be retried up to `MAX_TRIES` (`3`).
 - **Admin path:** Enter `admin` in any case at the first-name prompt. The program skips the remaining voter prompts, displays diagnostics and raw files read-only, and exits without recording an incident.
@@ -56,7 +60,7 @@ Use a new, unused working-directory name for each clean first run; the commands 
 - **Console output:** Prompts, status, errors, closure, and tally messages come from the `SystemMessage` table. Regular voter totals are reported at closure.
 - **Persistent output:** Successful votes append to `votes_recorded.txt`; selected duplicate, file-integrity, and write incidents append to `security_log.txt`. Both paths are relative to the working directory.
 
-## Rules and implementation/test mapping
+## ⚖️ Rules and Implementation/Test Mapping
 
 `R1`–`R9` correspond to the complete rules table in the [full blueprint](../01__Blueprint/06__Blueprint__Final.md). Test IDs refer to the [updated test table](../../p09__Artifacts/03__AI-Compile-Milestone/10__Updated-Test-Table.md); observed outcomes are recorded in the supplied `Eric-Hepperle-CIS-251-Warren__Assmt-Test-Tables.gsheet.pdf`.
 
@@ -72,9 +76,11 @@ Use a new, unused working-directory name for each clean first run; the commands 
 | R8: Admin diagnostics and read-only file view. | `Main.cpp`; `displayAdminFileView()` | T13 |
 | R9: EOF exits without a partial vote. | `readLine()`; `Main.cpp` | No explicit EOF case is listed in T01–T13; add one and record its observed result. |
 
+### 🧪 Recorded Test Results
+
 **Recorded test results (2026-12-09 00:00:08):** The supplied results report marks T01–T08 and T10–T13 as passing (12 of 13); T09 failed. T09 expected Elves to win based on the earlier epoch, but observed Dwarves winning, so the tie-break remains unresolved. The linked Markdown table contains expected outcomes; the PDF contains the actual results and pass/fail statuses. R9 (EOF exits without a partial vote) has no explicit test in T01–T13 and still needs a recorded test. T14–T16 in the Markdown table are optional scenarios and are not included in the supplied results report.
 
-## Data dictionary
+## 📚 Data Dictionary
 
 | Name | Type / range | Purpose | Persistent? |
 |---|---|---|---|
@@ -90,7 +96,7 @@ Use a new, unused working-directory name for each clean first run; the commands 
 | `users`; `systemMessages` | `std::vector<User>`; `std::vector<SystemMessage>` | Loaded voter cache; centralized message dictionary. | No |
 | `VOTES_RECORD_FILENAME`; `SECURITY_LOG_FILENAME` | `const std::string`; fixed filenames | Persistent vote and incident files. | Filename constants |
 
-## Class contract and public API
+## 🏛️ Class Contract and Public API
 
 **`User` invariant:** after a successful `castVote()`, `alreadyVoted` is true, `party` is exactly `"Elves"` or `"Dwarves"`, and `voteEpoch`, `dateVotedStr`, and `timeVotedStr` are set. The historical-record constructor restores this state when loading. `recordVote()` sets the record ID only after the append, flush, and close are verified.
 
@@ -160,7 +166,7 @@ int main();
 
 `loadVoteRecordsFile()` fills the caller's vector by reference. `hasVoted()` and `declareWinner()` take const references and do not modify the cached collection. See the [full blueprint's class/function tables](../01__Blueprint/06__Blueprint__Final.md) for detailed behavior and the source headers for the complete public declarations.
 
-## File formats and failure policies
+## 📄 File Formats and Failure Policies
 
 **Vote file:** one record per line: `ID|date|time|epoch|name|party`. There are six nonempty fields. IDs are decimal, sequential from 1, and no greater than `VOTER_BASE_TOTAL`; epoch is a nonnegative decimal `long`; party must exactly match `"Elves"` or `"Dwarves"`. Names must be nonempty and unique case-insensitively. Loaded name grammar and full date/time formats are not validated. One trailing `\r` is removed; blank/whitespace-only lines, invalid fields, and overflow are rejected.
 
@@ -172,6 +178,6 @@ int main();
 - At exactly `VOTER_BASE_TOTAL`, the election closes without an error log. More than the threshold is overflow (`505`).
 - The admin view prints diagnostics and raw file contents without changing either file or logging the diagnostic.
 
-## API-key and privacy status
+## 🔐 API-Key and Privacy Status
 
 This is a local C++ console application. It does not call an external API and requires no API key, password, token, or network credential. The included sample records use fictional data. Keep real voter or other personal information out of submitted files.
