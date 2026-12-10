@@ -26,10 +26,10 @@ The program must count only successfully recorded votes and declare the winner u
 - Traced `main()` in the compile-milestone source: `loadVoteRecordsFile()` populates `users`; `recordVote()` must succeed before `users.push_back(currentVoter)`; when `users.size()` equals `VOTER_BASE_TOTAL`, `declareWinner(users, systemMessages)` is called.
 - Confirmed `declareWinner()` accepts `const std::vector<User>&`, counts the parties from that collection, and does not reload the file.
 - Compared this data flow with R4 and R5 in Blueprint Final.
-- Reviewed T08: it reports closure when four valid records are already present at startup. That result supports the already-closed path; the newly recorded fourth-vote path is supported here by source tracing, not by a separately reported T08 run.
+- Reviewed T08: it reports closure when four valid records are already present at startup. The source's post-save threshold branch shows how the newly recorded fourth vote is included in the same vector before winner calculation.
 
 ## 🧾 Observed Outcome / Evidence File
-The final implementation uses the shared-vector flow described above. The supplied test-results PDF reports T08 passing for a file already containing `VOTER_BASE_TOTAL` records: the program closes, prints the tally and majority winner, does not prompt for a ballot, and leaves the vote file unchanged. T01 reports a successful first vote. Together, the source trace and these reported cases document the first-run and already-closed paths; the fourth-vote transition follows the verified save-then-cache-then-threshold code path.
+The final implementation uses the shared-vector flow described above. The supplied test-results PDF reports T08 passing for a file already containing `VOTER_BASE_TOTAL` records: the program closes, prints the tally and majority winner, does not prompt for a ballot, and leaves the vote file unchanged. T01 reports a successful first vote. The source trace documents the fourth-vote transition: after a verified save, the new voter enters the vector before the threshold check and winner calculation.
 
 ## 🔧 Change I Directed and Affected Requirement/Test
 The design was made explicit as a data-flow rule: `declareWinner()` receives the current `users` vector by const reference, and the newly recorded voter is added to that vector only after `recordVote()` succeeds. The threshold check then operates on the updated vector, so the final vote is included in the tally. Affected requirements: R4 (count only a verified save) and R5 (close at `VOTER_BASE_TOTAL`). Related test evidence: T01 and T08; T08 tests startup closure at the threshold.
@@ -41,4 +41,4 @@ The design was made explicit as a data-flow rule: `declareWinner()` receives the
 - `../Capstone-Guide-Artifacts/p09__Artifacts/03__AI-Compile-Milestone/ElectionUtils.cpp`, `declareWinner()` — computes tally and winner from the supplied vector.
 - `../Capstone-Guide-Artifacts/p07__Artifacts/01__Blueprint/06__Blueprint__Final.md`, R4 and R5 — states the verified-save and threshold policies.
 - `../Capstone-Guide-Artifacts/p09__Artifacts/03__AI-Compile-Milestone/10__Updated-Test-Table.md`, T01 and T08 — lists first-vote and already-closed scenarios.
-- `Eric-Hepperle-CIS-251-Warren__Assmt-Test-Tables.gsheet.pdf`, T08 — supplies the reported actual closure/tally result.
+- User-supplied `C:\Users\erich\Downloads\Eric-Hepperle-CIS-251-Warren__Assmt-Test-Tables.gsheet.pdf`, T01 and T08 — supplies the reported actual first-vote and closure/tally results.
